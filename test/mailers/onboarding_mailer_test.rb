@@ -48,7 +48,7 @@ class OnboardingMailerTest < ActionMailer::TestCase
       assert_includes mail.text_part.body.to_s, "before #{DeadlineOffer.label}"
     end
 
-    travel_to Time.utc(2027, 1, 5, 16) do
+    travel_to (DeadlineOffer::ENDS + 5).to_time(:utc) + 16.hours do
       assert_not_includes OnboardingMailer.nudge(@admin, 3).text_part.body.to_s, "free"
     end
 

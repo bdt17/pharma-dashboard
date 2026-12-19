@@ -6,7 +6,7 @@ require "test_helper"
 # time goes by.
 class DscsaDeadlineCopyTest < ActionDispatch::IntegrationTest
   OFFER_RUNNING = Time.utc(2026, 11, 1, 15)
-  OFFER_OVER = Time.utc(2027, 1, 15, 15)
+  OFFER_OVER = (DeadlineOffer::ENDS + 15).to_time(:utc) + 15.hours
   AFTER = Time.utc(2027, 11, 29, 15)
 
   test "the DSCSA landing page" do
@@ -55,8 +55,8 @@ class DscsaDeadlineCopyTest < ActionDispatch::IntegrationTest
   test "the pricing page shows the free setup offer only while it runs" do
     travel_to(OFFER_RUNNING) { get pricing_path }
     assert_match "($299 value)", response.body
-    assert_match "by December 31, 2026", response.body
-    assert_match "60 days left", response.body
+    assert_match "by #{DeadlineOffer.label}", response.body
+    assert_match "#{(DeadlineOffer::ENDS - Date.new(2026, 11, 1)).to_i} days left", response.body
 
     travel_to(OFFER_OVER) { get pricing_path }
     assert_no_match "Free setup offer", response.body

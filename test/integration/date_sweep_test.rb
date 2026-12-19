@@ -8,7 +8,7 @@ require "test_helper"
 class DateSweepTest < ActionDispatch::IntegrationTest
   TODAY = Time.utc(2026, 11, 6, 15)
   AFTER_QUALIFYING = Time.utc(2026, 11, 28, 15)
-  AFTER_OFFER = Time.utc(2027, 1, 1, 15)
+  AFTER_OFFER = (DeadlineOffer::ENDS + 1).to_time(:utc) + 15.hours
   AFTER_EXEMPTION = Time.utc(2027, 11, 28, 15)
 
   PAGES = %i[root_path dscsa_2026_path independent_pharmacy_path pricing_path security_path
@@ -44,7 +44,7 @@ class DateSweepTest < ActionDispatch::IntegrationTest
     assert_no_match "will your pharmacy", response.body
   end
 
-  test "no page mentions the free-setup offer or the founding offer after December 31" do
+  test "no page mentions the free-setup offer or the founding offer after it ends" do
     render_all(AFTER_OFFER).each do |page, body|
       assert_no_match(/Free setup offer|\(\$299 value\)|Founding customer offer/, body, page)
     end
@@ -63,7 +63,7 @@ class DateSweepTest < ActionDispatch::IntegrationTest
     assert_select "title", /Has Ended/
   end
 
-  test "customer emails drop the offer after December 31" do
+  test "customer emails drop the offer after it ends" do
     org = Organization.create!(name: "Main Street Rx")
     admin = User.create!(email: "owner@example.com", password: "password123!", organization: org, role: "admin")
     assessment = DscsaAssessment.build_from({ "custody" => "no", email: "lead@example.com" }.with_indifferent_access)
@@ -81,7 +81,7 @@ class DateSweepTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "the readiness PDF drops the offer after December 31" do
+  test "the readiness PDF drops the offer after it ends" do
     assessment = DscsaAssessment.build_from({ "custody" => "no" }.with_indifferent_access)
     assessment.save!
     travel_to(AFTER_OFFER) do
