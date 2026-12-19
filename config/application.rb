@@ -9,6 +9,7 @@ Bundler.require(*Rails.groups)
 # Rack middleware, so it lives in lib/ and is required up front: it is added
 # to the stack while the application class body evaluates, before autoload.
 require_relative "../lib/dashboard_subdomain_redirect"
+require_relative "../lib/malformed_request_guard"
 
 module PharmaDashboard
   class Application < Rails::Application
@@ -32,6 +33,10 @@ module PharmaDashboard
 
     # 301 dashboard.<domain> -> the canonical host. See the middleware file.
     config.middleware.use DashboardSubdomainRedirect
+
+    # A malformed request body is the client's fault: 400, not a 500 and a
+    # Sentry error. See the middleware file for why it must sit here.
+    config.middleware.insert_before Rack::MethodOverride, MalformedRequestGuard
 
     # Every `SomeMailer.foo.deliver_later` in the app goes through this
     # instead of the Rails default -- see ApplicationMailDeliveryJob for
