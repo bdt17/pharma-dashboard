@@ -1,10 +1,37 @@
 PHARMA DASHBOARD — SESSION PROGRESS & HANDOFF
-Last updated: 2026-11-24 (rev 45)
+Last updated: 2026-12-18 (rev 46)
 
 ====================================================================
 STATUS
 ====================================================================
-REV 45 (2026-11-24) -- READ THIS FIRST.
+REV 46 (2026-12-18) -- READ THIS FIRST.
+  - main @ 886815cd (#280), CI green on every job, Smoke passes, live
+    test_infosec passes (2 intentional warnings: DMARC p=none, HSTS
+    includeSubDomains off). 943 tests, 0 failures. Brakeman 0,
+    bundler-audit clean, rubocop clean. Open PRs: none.
+  - MERGED 2026-12-18:
+    #268  Packet PDF says "Within 2-8°C" / "OUTSIDE 2-8°C" / "Not
+          recorded" instead of "COMPLIANT"; the packet states the
+          measurement, not a regulatory verdict.
+    #279  Security gems: websocket-driver 0.9.2 (1 critical + 3 high,
+          via Action Cable), websocket-extensions 0.3.0, rack 3.2.9,
+          addressable 2.10.0, crass 1.0.10. New advisories had turned
+          bundler-audit red on main itself. Also a system-test shim:
+          Capybara 3.40 (latest) resets Chrome with
+          Storage.clearDataForOrigin(origin: "*"), which current Chrome
+          rejects, so all 10 system tests errored in teardown. The shim
+          in test/application_system_test_case.rb clears cookies + the
+          app origin instead. REMOVE it when Capybara ships a fix.
+    #280  Batched the 8 Dependabot PRs (#270-#274, #276-#278): puma
+          8.2.0, pg 1.7.1, sentry 7.3.0, twilio-ruby 7.14.1, bootsnap
+          1.27.0, selenium 4.55.0, brakeman 8.1.1. Dependabot closed
+          its PRs itself.
+  - Lesson: main's own CI only runs on push, so new advisories / runner
+    Chrome changes show up first as red Dependabot PRs. When every
+    Dependabot PR fails the same job, check main, not the bump.
+  - Overdue Brett item: DMARC p=none -> p=quarantine was due Dec 4-11.
+
+REV 45 (2026-11-24).
   - main @ 00b27103 (#266), deployed, live test_infosec passes (2
     intentional warnings: DMARC p=none until ~Dec 4-11, HSTS
     includeSubDomains off). 942 tests, 0 failures. Brakeman 0,
