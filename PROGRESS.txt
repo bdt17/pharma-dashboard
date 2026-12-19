@@ -1,10 +1,25 @@
 PHARMA DASHBOARD — SESSION PROGRESS & HANDOFF
-Last updated: 2026-12-18 (rev 46)
+Last updated: 2026-12-18 (rev 47)
 
 ====================================================================
 STATUS
 ====================================================================
-REV 46 (2026-12-18) -- READ THIS FIRST.
+REV 47 (2026-12-18, later) -- READ THIS FIRST.
+  - main @ a2d78ea4 (#282), deployed, Smoke + test_infosec pass. 948 tests.
+    #282  MalformedRequestGuard (lib/, before Rack::MethodOverride): a
+          broken multipart body now gets a plain 400. Before, it was a 500
+          (POST: MethodOverride raised above Rails' error handling; PUT/
+          PATCH: Rails' error page re-parsed params and hit the failsafe).
+          Fixes Sentry PHARMA-DASHBOARD-3. Verified live: 500 -> 400.
+  - Email facts learned: brett@pharmatransport.org is Microsoft 365 via
+    GoDaddy (MX = outlook), NOT Gmail. SPF covers it (secureserver.net ->
+    spf.protection.outlook.com). Postmark app mail passes SPF/DKIM/DMARC
+    (checked from a real Gmail header). Gmail "Send mail as" for brett@
+    would FAIL DMARC -- send outreach from Outlook only.
+  - Pending: Brett's M365 sign-in (reset loop; GoDaddy support if stuck),
+    then a test mail to Gmail to confirm DMARC before p=quarantine.
+
+REV 46 (2026-12-18).
   - main @ 886815cd (#280), CI green on every job, Smoke passes, live
     test_infosec passes (2 intentional warnings: DMARC p=none, HSTS
     includeSubDomains off). 943 tests, 0 failures. Brakeman 0,
