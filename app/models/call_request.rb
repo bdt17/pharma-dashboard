@@ -3,11 +3,13 @@
 # an account. CallRequestMailer notifies the founder; handled_at is set
 # by hand once it's been followed up.
 class CallRequest < ApplicationRecord
-  TOPICS = %w[compliance_officer compliance_officer_waitlist dscsa_assessment enterprise independent_pharmacy general].freeze
+  TOPICS = %w[compliance_officer compliance_officer_waitlist signature_log_waitlist dscsa_assessment enterprise
+              independent_pharmacy general].freeze
 
   TOPIC_LABELS = {
     "compliance_officer" => "Fractional compliance officer",
     "compliance_officer_waitlist" => "Compliance officer waitlist",
+    "signature_log_waitlist" => "Audit-ready signature logs (waitlist)",
     "dscsa_assessment" => "DSCSA readiness check",
     "enterprise" => "Enterprise plan",
     "independent_pharmacy" => "Independent pharmacy",
@@ -26,4 +28,6 @@ class CallRequest < ApplicationRecord
   def topic_label
     TOPIC_LABELS.fetch(topic, topic.to_s.humanize)
   end
+
+  def waitlist? = topic.to_s.end_with?("_waitlist")
 end

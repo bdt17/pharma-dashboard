@@ -7,13 +7,14 @@
     <span class="eyebrow">
       <%= { "compliance_officer" => "Fractional compliance officer",
             "compliance_officer_waitlist" => "Compliance officer waitlist",
+            "signature_log_waitlist" => "Audit-ready signature logs",
             "dscsa_assessment" => "DSCSA readiness",
             "enterprise" => "Enterprise plan",
             "independent_pharmacy" => "For independent pharmacies",
             "general" => "Talk to us" }.fetch(@call_request.topic, "Talk to us") %>
     </span>
     <h1 class="text-[28px] sm:text-[32px]">
-      <%= @call_request.topic == "compliance_officer_waitlist" ? "Get on the list." : "Have someone call you." %>
+      <%= @call_request.waitlist? ? "Get on the list." : "Have someone call you." %>
     </h1>
     <p class="text-[15px] text-ink-soft">
       <% if @call_request.topic == "compliance_officer" %>
@@ -22,6 +23,11 @@
       <% elsif @call_request.topic == "compliance_officer_waitlist" %>
         Every retainer slot is taken right now &mdash; five active clients is what one person can
         properly serve. Leave your info and you&rsquo;re first up when a spot opens.
+      <% elsif @call_request.topic == "signature_log_waitlist" %>
+        We&rsquo;re deciding whether to build audit-ready signature logs: one signed, dated record per
+        delivered prescription, matched to the Rx number and ready to export when a PBM or Medicare
+        auditor asks. It would hold patient information, so we&rsquo;d only build it with HIPAA business
+        associate agreements in place. If your pharmacy would use it, tell us &mdash; it decides whether we build it.
       <% elsif @call_request.topic == "dscsa_assessment" %>
         We&rsquo;ll go through your readiness results and the fastest way to close the gaps that matter.
       <% elsif @call_request.topic == "enterprise" %>

@@ -1,0 +1,95 @@
+<%= render layout: "guides/frame", locals: { guide: @guide } do %>
+  <p>
+    When you deliver a prescription, the signature log is often the only proof the patient received it. In a
+    PBM audit, a delivered claim you can&rsquo;t support with acceptable proof of delivery can be
+    <strong>recouped</strong>: the payment for that claim is taken back, however correctly it was filled.
+    Pharmacy audit firms report signature and delivery logs as a recurring focus of PBM audits.
+  </p>
+
+  <section>
+    <h2>What a complete delivery log entry usually includes</h2>
+    <p>
+      Published audit guidance converges on these fields. Your PBM&rsquo;s provider manual is what actually
+      governs, so check it.
+    </p>
+    <ul>
+      <li>The patient&rsquo;s name</li>
+      <li>The prescription number and fill date</li>
+      <li>The <strong>actual</strong> delivery date, written at the time of delivery (not pre-printed)</li>
+      <li>The delivery address</li>
+      <li>The signature of the patient or their authorized representative</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The gaps that get claims taken back</h2>
+    <ul>
+      <li><strong>Pre-printed or batch-filled dates.</strong> Auditors have rejected dates that may not reflect
+        when the delivery happened.</li>
+      <li><strong>The driver or staff signing for the patient.</strong> A delivery person&rsquo;s signature
+        doesn&rsquo;t show the patient received it.</li>
+      <li><strong>A photo or &ldquo;leave at door&rdquo; instead of a signature.</strong> Some large PBMs
+        reportedly don&rsquo;t accept these.</li>
+      <li><strong>Logs that can&rsquo;t be matched to a prescription.</strong> A signature on a page with no Rx
+        number or date proves little in an audit months later.</li>
+      <li><strong>Missing records for shipped prescriptions.</strong> Carrier tracking can serve as evidence of
+        delivery, but some contracts ask for more, such as a signature exception process. Check your terms.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Your contract can ask for more than state law</h2>
+    <p>
+      Delivering legally under your state&rsquo;s pharmacy rules doesn&rsquo;t settle what a PBM can require.
+      Network contracts and provider manuals can require signed proof of delivery, or limit where and how you
+      deliver, and an audit is judged against those terms.
+    </p>
+  </section>
+
+  <section>
+    <h2>If you bill Medicare for supplies (DMEPOS)</h2>
+    <p>
+      CMS sets its own proof-of-delivery rules for durable medical equipment and supplies:
+    </p>
+    <ul>
+      <li>Keep proof of delivery for <strong>seven years</strong> from the date of service.</li>
+      <li>For an item you deliver, the date the beneficiary or their designee signs for it is the date of
+        service, and you can&rsquo;t bill a date of service before delivery.</li>
+      <li>For an item you ship, a delivery service&rsquo;s record that shows the item was delivered can serve as
+        proof of delivery.</li>
+    </ul>
+    <p>Your DME Medicare contractor&rsquo;s current policy has the details.</p>
+  </section>
+
+  <section>
+    <h2>A ten-minute self-audit</h2>
+    <p>
+      Once a month, pick ten delivered prescriptions from a few weeks back. For each one, try to produce the
+      signature log entry with every field above. Anything you can&rsquo;t find in a few minutes is a claim an
+      auditor could take back, and a sign of where the process breaks.
+    </p>
+  </section>
+
+  <section>
+    <h2>These logs hold patient information</h2>
+    <p>
+      A signature log names the patient and the prescription, so it&rsquo;s protected health information. Keep
+      paper logs secured, and make sure any vendor that stores them electronically will sign a business associate
+      agreement.
+    </p>
+  </section>
+
+  <section>
+    <h2>Would audit-ready signature logs help you?</h2>
+    <p>
+      Pharma Transport records a signature, the time and the place for each delivery today. We&rsquo;re deciding
+      whether to go further: one signed, dated record per delivered prescription, matched to the Rx number, that
+      you can export when an auditor asks. That would mean storing patient information, so we&rsquo;d only build it
+      with HIPAA business associate agreements in place.
+    </p>
+    <p>
+      If your pharmacy would use it, <%= link_to "join the waitlist", request_a_call_path(topic: "signature_log_waitlist", context: "Guide: delivery signature logs") %>.
+      It&rsquo;s how we decide whether to build it.
+    </p>
+  </section>
+<% end %>
