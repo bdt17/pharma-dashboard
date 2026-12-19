@@ -12,6 +12,24 @@ class DeadlineOfferTest < ActiveSupport::TestCase
     assert_equal "December 31, 2026", DeadlineOffer.label
   end
 
+  test "the offer runs until midnight Arizona time, not Eastern" do
+    # 11:30pm Dec 31 in Arizona (UTC-7) is already Jan 1 in the Eastern zone.
+    travel_to Time.utc(2027, 1, 1, 6, 30) do
+      assert DeadlineOffer.active?
+      assert_equal 0, DeadlineOffer.days_left
+    end
+    # 12:30am Jan 1 in Arizona.
+    travel_to Time.utc(2027, 1, 1, 7, 30) do
+      assert_not DeadlineOffer.active?
+    end
+  end
+
+  test "claim! on the evening of December 31 in Arizona still counts" do
+    travel_to Time.utc(2027, 1, 1, 6, 30) do
+      assert DeadlineOffer.claim!(@organization)
+    end
+  end
+
   test "claim! while the offer runs stamps the org and emails the operator once" do
     travel_to Time.utc(2026, 11, 1, 15) do
       assert_enqueued_emails 1 do

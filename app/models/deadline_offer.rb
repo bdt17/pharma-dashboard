@@ -14,11 +14,20 @@
 module DeadlineOffer
   ENDS = Date.new(2026, 12, 31)
 
-  def self.active?(on: DscsaDeadline.today)
+  # "Start by December 31" is read by Arizona pharmacies, so the offer runs
+  # until midnight Arizona time. It used DscsaDeadline's Eastern clock
+  # before, which ended it at 10pm on the 31st for the people it was sent to.
+  ZONE = "Arizona".freeze
+
+  def self.today
+    Time.find_zone!(ZONE).today
+  end
+
+  def self.active?(on: today)
     on <= ENDS
   end
 
-  def self.days_left(on: DscsaDeadline.today)
+  def self.days_left(on: today)
     [ (ENDS - on).to_i, 0 ].max
   end
 
