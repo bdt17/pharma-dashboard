@@ -5,27 +5,33 @@ class DeadlineOfferTest < ActiveSupport::TestCase
 
   setup { @organization = Organization.create!(name: "Dana Pharmacy") }
 
-  test "the offer runs through December 31, 2026, independent of the DSCSA date" do
-    assert DeadlineOffer.active?(on: Date.new(2026, 12, 31))
-    assert_not DeadlineOffer.active?(on: Date.new(2027, 1, 1))
-    assert_equal 5, DeadlineOffer.days_left(on: Date.new(2026, 12, 26))
-    assert_equal "December 31, 2026", DeadlineOffer.label
+  # Dates below are derived from ENDS, so extending the offer is a
+  # one-line change in DeadlineOffer.
+  ENDS = DeadlineOffer::ENDS
+  ARIZONA = Time.find_zone!("Arizona")
+
+  test "the offer runs through ENDS, independent of the DSCSA date" do
+    assert DeadlineOffer.active?(on: ENDS)
+    assert_not DeadlineOffer.active?(on: ENDS + 1)
+    assert_equal 5, DeadlineOffer.days_left(on: ENDS - 5)
+    assert_equal ENDS.strftime("%B %-d, %Y"), DeadlineOffer.label
   end
 
   test "the offer runs until midnight Arizona time, not Eastern" do
-    # 11:30pm Dec 31 in Arizona (UTC-7) is already Jan 1 in the Eastern zone.
-    travel_to Time.utc(2027, 1, 1, 6, 30) do
+    # 11:30pm on the last day in Arizona (UTC-7) is already the next day in
+    # the Eastern zone.
+    travel_to ARIZONA.local(ENDS.year, ENDS.month, ENDS.day, 23, 30) do
       assert DeadlineOffer.active?
       assert_equal 0, DeadlineOffer.days_left
     end
-    # 12:30am Jan 1 in Arizona.
-    travel_to Time.utc(2027, 1, 1, 7, 30) do
+    # 12:30am the next day in Arizona.
+    travel_to ARIZONA.local(ENDS.year, ENDS.month, ENDS.day, 23, 30) + 1.hour do
       assert_not DeadlineOffer.active?
     end
   end
 
-  test "claim! on the evening of December 31 in Arizona still counts" do
-    travel_to Time.utc(2027, 1, 1, 6, 30) do
+  test "claim! on the evening of the last day in Arizona still counts" do
+    travel_to ARIZONA.local(ENDS.year, ENDS.month, ENDS.day, 23, 30) do
       assert DeadlineOffer.claim!(@organization)
     end
   end
@@ -44,7 +50,7 @@ class DeadlineOfferTest < ActiveSupport::TestCase
   end
 
   test "claim! after the offer ends does nothing" do
-    travel_to Time.utc(2027, 1, 2, 15) do
+    travel_to (ENDS + 2).to_time(:utc) + 15.hours do
       assert_no_enqueued_emails do
         assert_not DeadlineOffer.claim!(@organization)
       end

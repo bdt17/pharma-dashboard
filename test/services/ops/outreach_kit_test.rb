@@ -30,7 +30,7 @@ class Ops::OutreachKitTest < ActiveSupport::TestCase
   end
 
   test "offer lines drop out once the offer has ended" do
-    travel_to Time.utc(2027, 1, 2, 15) do
+    travel_to (DeadlineOffer::ENDS + 2).to_time(:utc) + 15.hours do
       bodies = kit.templates.map(&:body).join("\n")
       assert_not_includes bodies, "at no charge"
       assert_includes bodies, DscsaDeadline.label

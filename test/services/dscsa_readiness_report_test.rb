@@ -55,10 +55,10 @@ class DscsaReadinessReportTest < ActiveSupport::TestCase
     travel_to Time.utc(2026, 11, 1, 15) do
       text = text_of(assessment)
       assert_includes text, "extended the DSCSA small-dispenser exemption to November 27, 2027"
-      assert_includes text, "by December 31, 2026"
+      assert_includes text, "by #{DeadlineOffer.label}"
     end
 
-    travel_to Time.utc(2027, 1, 15, 15) do
+    travel_to (DeadlineOffer::ENDS + 15).to_time(:utc) + 15.hours do
       assert_not_includes text_of(assessment), "for free"
     end
 

@@ -127,7 +127,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       assert_match "extended it only to November 27, 2027", response.body
     end
 
-    travel_to Time.utc(2027, 1, 15, 15) do
+    travel_to (DeadlineOffer::ENDS + 15).to_time(:utc) + 15.hours do
       get independent_pharmacy_url
       assert_no_match "Free setup offer", response.body
     end
