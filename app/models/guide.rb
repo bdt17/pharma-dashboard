@@ -3,21 +3,25 @@
 # app/views/guides/<slug>.html.erb; this registry holds what the index,
 # the sitemap and the page head need.
 #
-# Every factual claim in the guides was checked against FD&C Act
+# Every factual claim in the DSCSA guides was checked against FD&C Act
 # sections 581-582 and FDA's 2026-08-06 small-dispenser exemption notice
 # on REVIEWED_ON. Re-check them, and bump REVIEWED_ON, before changing
-# any. Dates come from DscsaDeadline so nothing goes stale.
+# any. Dates come from DscsaDeadline so nothing goes stale. A guide on
+# another subject says what it was checked against in reviewed_against.
 class Guide
   REVIEWED_ON = Date.new(2026, 11, 13)
+  DSCSA_SOURCES = "FD&C Act sections 581–582 and FDA’s small-dispenser exemption notice".freeze
 
   # summary is the one-line teaser on the index; description is the
   # longer search-result / link-preview text (aim for 120-160 chars).
   # reviewed_on is when that guide's claims were last checked against the
   # statute (defaults to REVIEWED_ON, when the first six were checked).
-  Entry = Data.define(:slug, :title, :summary, :description, :reviewed_on) do
-    def initialize(slug:, title:, summary:, description:, reviewed_on: REVIEWED_ON)
+  Entry = Data.define(:slug, :title, :summary, :description, :reviewed_on, :reviewed_against) do
+    def initialize(slug:, title:, summary:, description:, reviewed_on: REVIEWED_ON, reviewed_against: DSCSA_SOURCES)
       super
     end
+
+    def dscsa? = reviewed_against == DSCSA_SOURCES
   end
 
   ALL = [
@@ -50,7 +54,12 @@ class Guide
     Entry.new(slug: "dscsa-records-request-two-business-days", title: "Answering a records request in two business days",
               summary: "When an official can ask, what you must produce, and a drill to prove you can.",
               description: "In a recall or suspect-product investigation, a pharmacy has two business days to produce its DSCSA records. What triggers it, what to send, how to practice.",
-              reviewed_on: Date.new(2026, 11, 24))
+              reviewed_on: Date.new(2026, 11, 24)),
+    Entry.new(slug: "delivery-signature-logs-audits", title: "Delivery signature logs that hold up in an audit",
+              summary: "What PBM and Medicare auditors look for when you deliver, and the gaps that get claims taken back.",
+              description: "If an auditor can't match a delivered prescription to an acceptable signature log, the claim can be recouped. What a complete delivery record includes.",
+              reviewed_on: Date.new(2026, 12, 18),
+              reviewed_against: "CMS’s DMEPOS proof-of-delivery guidance and pharmacy audit firms’ published PBM guidance")
   ].freeze
 
   SLUGS = ALL.map(&:slug).freeze

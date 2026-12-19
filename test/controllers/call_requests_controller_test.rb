@@ -49,6 +49,23 @@ class CallRequestsControllerTest < ActionDispatch::IntegrationTest
     assert_select "button[type=submit]", text: "Join the waitlist"
   end
 
+  test "the signature log waitlist explains it is a demand check and needs BAAs" do
+    get request_a_call_url(topic: "signature_log_waitlist", context: "Guide: delivery signature logs")
+    assert_response :success
+    assert_select "h1", text: "Get on the list."
+    assert_match "deciding whether to build audit-ready signature logs", response.body
+    assert_match(/HIPAA business\s+associate agreements/, response.body)
+    assert_select "button[type=submit]", text: "Join the waitlist"
+    assert_select "input[type=hidden][name=?][value=?]", "call_request[context]", "Guide: delivery signature logs"
+  end
+
+  test "a signature log waitlist signup is stored with its topic label" do
+    post request_a_call_url, params: { call_request: {
+      name: "Dana Rx", email: "dana@example.com", pharmacy_name: "Dana Pharmacy", topic: "signature_log_waitlist"
+    } }
+    assert_equal "Audit-ready signature logs (waitlist)", CallRequest.last.topic_label
+  end
+
   test "a compliance officer waitlist signup is stored and emailed like any other lead" do
     assert_enqueued_emails 1 do
       assert_difference "CallRequest.count", 1 do

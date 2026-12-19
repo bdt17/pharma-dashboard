@@ -45,4 +45,24 @@ class GuidesTest < ActionDispatch::IntegrationTest
     assert locs.none? { |loc| loc.include?("/dashboard") || loc.include?("/ops") }
     assert_includes File.read(Rails.root.join("public/robots.txt")), "Sitemap: https://pharmatransport.org/sitemap.xml"
   end
+
+  test "a non-DSCSA guide says what it was checked against and drops the DSCSA-only parts" do
+    travel_to Time.utc(2027, 12, 1, 15) do # after the exemption ends: the DSCSA banner would show
+      get guide_path("delivery-signature-logs-audits")
+    end
+    assert_response :success
+    assert_match "against CMS’s DMEPOS proof-of-delivery guidance", response.body
+    assert_no_match "FD&amp;C Act sections 581", response.body
+    assert_no_match "small-dispenser exemption ended", response.body
+    assert_match "Your own contract, provider manual and counsel", response.body
+    assert_no_match "Confirm current requirements on FDA", response.body
+    assert_select "a[href=?]", request_a_call_path(topic: "signature_log_waitlist", context: "Guide: delivery signature logs"),
+                  text: "join the waitlist"
+  end
+
+  test "DSCSA guides keep their statute review line and DSCSA disclaimer" do
+    get guide_path("dscsa-pharmacy-delivery")
+    assert_match "against FD&amp;C Act sections 581–582", response.body
+    assert_match "Confirm current requirements on FDA", response.body
+  end
 end
