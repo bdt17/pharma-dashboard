@@ -1,5 +1,25 @@
 require "test_helper"
 
+# Capybara 3.40 (latest) resets a Chrome session with
+#   Storage.clearDataForOrigin(origin: "*")
+# and current Chrome rejects "*" ("invalid argument: * is not a valid URL"),
+# which errors every system test in teardown. When that exact call fails,
+# clear cookies for every origin and storage for the app's own origin,
+# which is what the wildcard used to do for us. Remove once Capybara ships
+# a fix.
+module ChromeWildcardStorageClear
+  def execute_cdp(cmd, params = {})
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError
+    raise unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    super("Network.clearBrowserCookies")
+    origin = Capybara.current_session.server&.base_url
+    super(cmd, params.merge(origin: origin)) if origin
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeWildcardStorageClear)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ] do |options|
     options.add_argument("--no-sandbox")
