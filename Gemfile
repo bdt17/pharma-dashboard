@@ -119,7 +119,7 @@ group :test do
   # Lets tests actually extract and assert on generated PDF text, instead of
   # just checking "did some bytes come back" -- the whole point of Phase 3
   # is proving real data replaced hardcoded stub content.
-  gem "pdf-reader", "~> 2.12"
+  gem "pdf-reader", "~> 2.17"
 
   # Browser system tests (test/system/*). Headless Chrome via Selenium
   # Manager -- no separate chromedriver to install. Chrome itself is
