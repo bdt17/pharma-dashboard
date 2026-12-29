@@ -32,7 +32,8 @@ class StripeBillingTest < ActiveSupport::TestCase
 
         assert_equal({ invoice_item_id: "ii_1", amount_cents: 14_900, currency: "usd" }, result)
         assert_equal "cus_1", created[:customer]
-        assert_equal "price_pkt", created[:price]
+        assert_equal({ price: "price_pkt" }, created[:pricing])
+        assert_stripe_accepts Stripe::InvoiceItemCreateParams, created
         assert_nil created[:invoice], "must be a pending item, not attached to an invoice"
       end
     end
