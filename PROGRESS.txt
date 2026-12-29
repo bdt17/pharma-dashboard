@@ -1,10 +1,33 @@
 PHARMA DASHBOARD — SESSION PROGRESS & HANDOFF
-Last updated: 2026-12-18 (rev 47)
+Last updated: 2026-12-29 (rev 48)
 
 ====================================================================
 STATUS
 ====================================================================
-REV 47 (2026-12-18, later) -- READ THIS FIRST.
+REV 48 (2026-12-29) -- READ THIS FIRST.
+  - MERGED 2026-12-29 (all on green CI; Smoke + test_infosec pass after):
+    #292  Security gems: action_text-trix, nokogiri, rubyzip, rdoc, jwt,
+          bootsnap. New advisories had turned scan_ruby red on every
+          Dependabot PR. Also csv, pdf-reader, tailwindcss-rails.
+    #293  Free-setup offer extended to Jan 31, 2027 (midnight Arizona).
+          One line: DeadlineOffer::ENDS.
+    #294  Stripe 21.1 -> 22.0, plus two requests Stripe was rejecting on
+          both versions: overage packets (InvoiceItem takes
+          pricing: { price: }, not price:) and referral rewards
+          (Subscription.update takes discounts:, not coupon:). A rejected
+          referral reward now stays pending and retries; a metadata
+          marker on the subscription stops a double reward.
+  - THIS PR: test/contract/ sends the app's real Stripe requests to
+    stripe-mock, which checks them against Stripe's API spec. Runs in the
+    CI test job; skipped locally unless STRIPE_MOCK_URL is set (see the
+    file). Gem audit workflow scans main's gems daily at 7am Arizona.
+  - Lesson: a stubbed Stripe call accepts anything. New Stripe requests
+    need a contract test, not only a stub.
+  - Not yet done: a run against real Stripe test mode (needs an sk_test_
+    key) for checkout, overage billing and referrals.
+  - Still open: DMARC p=none -> quarantine, after Brett's M365 sign-in.
+
+REV 47 (2026-12-18, later).
   - main @ a2d78ea4 (#282), deployed, Smoke + test_infosec pass. 948 tests.
     #282  MalformedRequestGuard (lib/, before Rack::MethodOverride): a
           broken multipart body now gets a plain 400. Before, it was a 500
