@@ -1,0 +1,27 @@
+name: Gem audit
+
+# New advisories land against gems already on main, but CI only runs on a
+# push or pull request, so nothing would notice until the next one. This
+# checks main every day. A failure emails whoever last edited the schedule.
+on:
+  schedule:
+    - cron: "0 14 * * *" # 7am Arizona
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Scan for known security vulnerabilities in gems used
+        run: bundle exec bundler-audit check --update
