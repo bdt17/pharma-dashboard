@@ -7,14 +7,15 @@
 #
 # Originally tied to the DSCSA deadline; once the FDA extended that to
 # 2027 (see DscsaDeadline) the offer got its own end date so it still
-# means something this year.
+# means something on its own. First set to Dec 31, 2026, then extended to
+# Jan 31, 2027.
 #
 # Fulfilment is manual: claim! stamps the organization and emails the
 # operator; /ops lists who is owed a setup until it's marked done.
 module DeadlineOffer
-  ENDS = Date.new(2026, 12, 31)
+  ENDS = Date.new(2027, 1, 31)
 
-  # "Start by December 31" is read by Arizona pharmacies, so the offer runs
+  # The end date is read by Arizona pharmacies, so the offer runs
   # until midnight Arizona time. It used DscsaDeadline's Eastern clock
   # before, which ended it at 10pm on the 31st for the people it was sent to.
   ZONE = "Arizona".freeze
