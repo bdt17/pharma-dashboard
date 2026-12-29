@@ -10,7 +10,13 @@ module ActiveSupport
     # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
     # Fixtures are declared explicitly by tests that need them.
 
-    # Add more helper methods to be used by all tests here...
+    # Stubbed Stripe calls accept anything, so a parameter Stripe has since
+    # removed still passes. This checks the names against the SDK's own
+    # definition of the request.
+    def assert_stripe_accepts(params_class, params)
+      unknown = params.keys.reject { |key| params_class.method_defined?("#{key}=") }
+      assert_empty unknown, "#{params_class} has no such parameter"
+    end
   end
 end
 

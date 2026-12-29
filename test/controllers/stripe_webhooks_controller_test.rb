@@ -175,10 +175,13 @@ class StripeWebhooksControllerTest < ActionDispatch::IntegrationTest
     Referral.create!(referrer_organization: referrer, referred_organization: @organization)
     payload = subscription_event_payload(status: "active")
 
-    Stripe::Subscription.stub :update, ->(*) { } do
-      post stripe_webhooks_url,
-        params: payload,
-        headers: signed_headers_for(payload).merge("Content-Type" => "application/json")
+    current = Stripe::Subscription.construct_from(id: "sub_123", discounts: [], metadata: {})
+    Stripe::Subscription.stub :retrieve, current do
+      Stripe::Subscription.stub :update, ->(*) { } do
+        post stripe_webhooks_url,
+          params: payload,
+          headers: signed_headers_for(payload).merge("Content-Type" => "application/json")
+      end
     end
 
     assert_response :success

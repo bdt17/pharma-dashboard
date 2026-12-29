@@ -148,7 +148,7 @@ class StripeBilling
     price = single_packet_price
     item = Stripe::InvoiceItem.create(
       customer: organization.stripe_customer_id,
-      price: price.id,
+      pricing: { price: price.id },
       description: description
     )
     { invoice_item_id: item.id, amount_cents: price.unit_amount, currency: price.currency }

@@ -21,13 +21,23 @@ class ReferralReward
     @organization = organization
   end
 
+  # Only marked rewarded once every coupon due has gone through. If Stripe
+  # rejects one, the referral stays pending and the next "active" event
+  # for this organization tries again; whoever already got theirs is
+  # skipped (see apply_coupon_to!). The lock is for the webhook our own
+  # subscription update sets off, which can arrive while this still runs.
   def grant!
     referral = Referral.pending.find_by(referred_organization: organization)
     return unless referral
 
-    apply_coupon_to!(organization)
-    apply_coupon_to!(referral.referrer_organization) if unlimited?(referral.referrer_organization)
-    referral.update!(rewarded_at: Time.current)
+    referral.with_lock do
+      next if referral.rewarded_at
+
+      due = [ organization ]
+      due << referral.referrer_organization if unlimited?(referral.referrer_organization)
+      applied = due.map { |org| apply_coupon_to!(org, referral) }
+      referral.update!(rewarded_at: Time.current) if applied.all?
+    end
   end
 
   private
@@ -38,13 +48,28 @@ class ReferralReward
     latest_subscription(org)&.active_or_trialing? || false
   end
 
-  def apply_coupon_to!(org)
-    subscription = latest_subscription(org)
-    return unless subscription&.stripe_subscription_id
+  # Returns false only when Stripe refused. The metadata marker is written
+  # in the same request as the discount, so a retry can tell this side was
+  # already paid even after the one-time coupon has been used up.
+  # `discounts` replaces the whole list, so existing ones are passed back.
+  def apply_coupon_to!(org, referral)
+    subscription_id = latest_subscription(org)&.stripe_subscription_id
+    return true unless subscription_id
 
-    Stripe::Subscription.update(subscription.stripe_subscription_id, coupon: StripeReferralCouponSync::COUPON_ID)
+    marker = "referral_reward_#{referral.id}"
+    current = Stripe::Subscription.retrieve(subscription_id)
+    return true if current[:metadata]&.[](marker)
+
+    kept = Array(current[:discounts]).map { |d| { discount: d.is_a?(String) ? d : d.id } }
+    Stripe::Subscription.update(
+      subscription_id,
+      discounts: kept + [ { coupon: StripeReferralCouponSync::COUPON_ID } ],
+      metadata: { marker => "applied" }
+    )
+    true
   rescue Stripe::StripeError => e
     Rails.logger.error("ReferralReward: failed to apply coupon for organization #{org.id}: #{e.class}: #{e.message}")
+    false
   end
 
   def latest_subscription(org)
