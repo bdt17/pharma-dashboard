@@ -9,7 +9,7 @@ subscription and it didn't go through.
   Amount due:           <%= number_to_currency(@amount) %> / month
 <% end -%>
 <% if @period_end -%>
-  Billing period ends:  <%= @period_end.strftime("%B %-d, %Y") %>
+  Billing period ends:  <%= @organization.local_time(@period_end, "%B %-d, %Y") %>
 <% end -%>
 <% end -%>
 

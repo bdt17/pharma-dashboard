@@ -5,7 +5,7 @@
   <tr><td><strong>Email</strong></td><td><%= mail_to @call_request.email %></td></tr>
   <tr><td><strong>Pharmacy</strong></td><td><%= @call_request.pharmacy_name.presence || "—" %></td></tr>
   <tr><td><strong>Phone</strong></td><td><%= @call_request.phone.presence || "—" %></td></tr>
-  <tr><td><strong>Submitted</strong></td><td><%= @call_request.created_at.strftime("%Y-%m-%d %H:%M %Z") %></td></tr>
+  <tr><td><strong>Submitted</strong></td><td><%= @call_request.created_at.in_time_zone(Organization::DEFAULT_TIME_ZONE).strftime("%Y-%m-%d %H:%M %Z") %></td></tr>
 </table>
 
 <% if @call_request.message.present? %>

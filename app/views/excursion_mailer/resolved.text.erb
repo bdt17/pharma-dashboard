@@ -6,7 +6,7 @@ Product:      <%= @batch.name %>
 <% end -%>
 Peak reading: <%= @event.peak_temp.round(1) %>C
 Out of range: <%= distance_of_time_in_words(@event.started_at, @event.ended_at) %> (<%= @event.readings_count %> readings)
-Window:       <%= @event.started_at.strftime("%Y-%m-%d %H:%M") %> - <%= @event.ended_at.strftime("%H:%M %Z") %>
+Window:       <%= @batch.organization.local_time(@event.started_at, "%Y-%m-%d %H:%M") %> - <%= @batch.organization.local_time(@event.ended_at, "%H:%M %Z") %>
 
 Chain of custody: <%= batch_custody_logs_url(@batch) %>
 

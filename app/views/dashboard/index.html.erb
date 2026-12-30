@@ -175,7 +175,7 @@
               <span class="text-ink-soft">
                 <%= link_to log.batch.lot_number, batch_custody_logs_path(log.batch), class: "mono font-medium" %>
                 at <%= log.location %>
-                <span class="text-ink-faint"><%= log.timestamp.strftime("%Y-%m-%d %H:%M") %></span>
+                <span class="text-ink-faint"><%= local_time(log.timestamp) %></span>
               </span>
             </li>
           <% end %>
@@ -196,7 +196,7 @@
             <li class="px-4 py-2.5 border-t border-line-soft first:border-t-0 text-[13px] text-ink-soft">
               <span class="font-medium text-ink"><%= log.event_label %></span>
               by <%= log.user.email %>
-              <span class="text-ink-faint"><%= log.created_at.strftime("%Y-%m-%d %H:%M") %></span>
+              <span class="text-ink-faint"><%= local_time(log.created_at) %></span>
             </li>
           <% end %>
         </ul>

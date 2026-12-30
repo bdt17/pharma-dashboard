@@ -45,7 +45,7 @@
           <% @custody_logs.each do |log| %>
             <tr class="border-t border-line-soft">
               <td class="px-4 py-2.5 mono">
-                <%= link_to log.timestamp.strftime("%Y-%m-%d %H:%M"), batch_custody_log_path(@batch, log) %>
+                <%= link_to local_time(log.timestamp), batch_custody_log_path(@batch, log) %>
               </td>
               <td class="px-4 py-2.5"><span class="badge badge-accent"><%= log.action_type %></span></td>
               <td class="px-4 py-2.5 text-ink-soft"><%= log.handler_name %></td>

@@ -23,7 +23,7 @@
       <dd class="col-span-2 mono"><%= number_to_currency(@subscription.plan_amount) if @subscription.plan_amount %></dd>
 
       <dt class="text-ink-faint">Current period ends</dt>
-      <dd class="col-span-2 mono"><%= @subscription.current_period_end&.strftime("%Y-%m-%d") || "—" %></dd>
+      <dd class="col-span-2 mono"><%= local_time(@subscription.current_period_end, "%Y-%m-%d") || "—" %></dd>
     </dl>
 
     <% if @overage_eligible %>

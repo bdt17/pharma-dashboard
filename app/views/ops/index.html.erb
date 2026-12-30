@@ -62,7 +62,7 @@
         <tbody>
           <% @free_setups_owed.each do |organization| %>
             <tr class="border-t border-line-soft first:border-t-0 align-top">
-              <td class="px-4 py-2.5 w-[130px] mono text-[12px] text-ink-faint"><%= organization.free_setup_owed_at.strftime("%Y-%m-%d %H:%M") %></td>
+              <td class="px-4 py-2.5 w-[130px] mono text-[12px] text-ink-faint"><%= local_time(organization.free_setup_owed_at) %></td>
               <td class="px-4 py-2.5">
                 <div class="font-medium"><%= organization.name %></div>
                 <div class="mono text-[12px]"><%= safe_join(organization.users.map { |u| mail_to(u.email) }, ", ") %></div>
@@ -90,7 +90,7 @@
         <tbody>
           <% @call_requests.each do |request| %>
             <tr class="border-t border-line-soft first:border-t-0 align-top">
-              <td class="px-4 py-2.5 w-[130px] mono text-[12px] text-ink-faint"><%= request.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+              <td class="px-4 py-2.5 w-[130px] mono text-[12px] text-ink-faint"><%= local_time(request.created_at) %></td>
               <td class="px-4 py-2.5">
                 <div class="font-medium"><%= request.name %> <span class="text-ink-faint font-normal">· <%= request.pharmacy_name.presence || "no pharmacy given" %></span></div>
                 <div class="mono text-[12px]"><%= mail_to request.email %><% if request.phone.present? %> · <%= request.phone %><% end %></div>
@@ -112,7 +112,7 @@
         <tbody>
           <% @assessments.each do |assessment| %>
             <tr class="border-t border-line-soft">
-              <td class="px-4 py-2 w-[130px] mono text-[12px] text-ink-faint"><%= assessment.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+              <td class="px-4 py-2 w-[130px] mono text-[12px] text-ink-faint"><%= local_time(assessment.created_at) %></td>
               <td class="px-4 py-2 mono text-[12px]"><%= mail_to assessment.email %></td>
               <td class="px-4 py-2"><%= assessment.pharmacy_name %></td>
               <td class="px-4 py-2 mono text-[12px]"><%= assessment.score %> · <%= assessment.band %></td>

@@ -15,6 +15,26 @@
     </p>
   </div>
 
+  <% if current_organization %>
+    <div class="card p-6 mb-6">
+      <div class="text-[13px] font-semibold mb-1">Time zone</div>
+      <p class="text-[13px] text-ink-soft mb-3">
+        Used for every time you see: delivery records, PDFs, emails and texts.
+        Now set to <strong><%= current_organization.local_zone.name %></strong>.
+      </p>
+      <% if current_user.admin? %>
+        <%= form_with url: alert_time_zone_path, method: :patch, scope: :organization, class: "flex flex-wrap items-center gap-3" do |f| %>
+          <%= f.label :time_zone, "Time zone", class: "sr-only" %>
+          <%= f.select :time_zone, time_zone_options_for_select(current_organization.local_zone.name, ActiveSupport::TimeZone.us_zones), {},
+                class: "border border-line rounded px-2 py-1.5 text-[13px]" %>
+          <%= f.submit "Save", class: "btn btn-primary btn-sm" %>
+        <% end %>
+      <% else %>
+        <p class="text-[12px] text-ink-faint">Only an organization admin can change this.</p>
+      <% end %>
+    </div>
+  <% end %>
+
   <h2 class="text-[17px] font-sans font-semibold mb-1">Text messages</h2>
   <p class="text-[13px] text-ink-faint mb-4">
     A text the moment an excursion starts — for the shipments where an email that waits until
@@ -52,9 +72,6 @@
             <%= f.check_box :sms_quiet_hours_enabled, class: "rounded" %>
             Enabled
           </label>
-          <%= f.time_zone_select :time_zone, nil,
-                { default: current_organization.time_zone_or_utc.name },
-                class: "border border-line rounded px-2 py-1.5 text-[13px]" %>
           <%= f.submit "Save", class: "btn btn-primary btn-sm" %>
         <% end %>
       <% else %>

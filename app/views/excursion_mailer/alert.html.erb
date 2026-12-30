@@ -8,7 +8,7 @@
   <% if @batch.name.present? %><tr><td><strong>Product</strong></td><td><%= @batch.name %></td></tr><% end %>
   <% if @event.vehicle %><tr><td><strong>Vehicle</strong></td><td><%= @event.vehicle.name.presence || @event.vehicle.identifier %></td></tr><% end %>
   <tr><td><strong>Reading</strong></td><td><%= @event.trigger_temp.round(1) %>&deg;C</td></tr>
-  <tr><td><strong>Started</strong></td><td><%= @event.started_at.strftime("%Y-%m-%d %H:%M %Z") %></td></tr>
+  <tr><td><strong>Started</strong></td><td><%= @batch.organization.local_time(@event.started_at) %></td></tr>
 </table>
 
 <p style="font-size:14px;">

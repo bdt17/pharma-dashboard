@@ -111,8 +111,8 @@ class PdfChainOfCustodyGeneratorTest < ActiveSupport::TestCase
 
     text = extracted_text(@batch)
     assert_includes text, "1 excursion event"
-    assert_includes text, "2026-08-22 14:00"
-    assert_includes text, "2026-08-22 15:15"
+    assert_includes text, "2026-08-22 07:00 MST"
+    assert_includes text, "2026-08-22 08:15 MST"
     assert_includes text, "1h 15m"
     assert_includes text, "warm"
     assert_includes text, "15.7"

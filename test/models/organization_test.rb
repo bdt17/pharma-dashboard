@@ -130,12 +130,23 @@ class OrganizationTest < ActiveSupport::TestCase
     assert org.alert_sms_available?
   end
 
-  test "time_zone_or_utc falls back to UTC when unset" do
+  test "local_zone is Arizona until the organization sets one" do
     org = Organization.create!(name: "Acme Pharma")
-    assert_equal "UTC", org.time_zone_or_utc.name
+    assert_equal "Arizona", org.local_zone.name
 
     org.update!(time_zone: "Pacific Time (US & Canada)")
-    assert_equal "Pacific Time (US & Canada)", org.time_zone_or_utc.name
+    assert_equal "Pacific Time (US & Canada)", org.local_zone.name
+  end
+
+  test "local_time and local_date use the organization's zone and say which" do
+    org = Organization.new(name: "Acme Pharma")
+    late = Time.utc(2027, 1, 14, 1, 30)
+    assert_equal "2027-01-13 18:30 MST", org.local_time(late)
+    assert_equal Date.new(2027, 1, 13), org.local_date(late)
+
+    org.time_zone = "Eastern Time (US & Canada)"
+    assert_equal "2027-07-01 08:00 EDT", org.local_time(Time.utc(2027, 7, 1, 12))
+    assert_nil org.local_time(nil)
   end
 
   test "rejects a time_zone that isn't a real ActiveSupport::TimeZone name" do

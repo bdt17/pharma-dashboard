@@ -4,4 +4,4 @@ Pharma Transport records chain of custody and temperature for the shipments your
 
 <%= @url %>
 
-This link works once and expires <%= @invitation.expires_at.to_date.strftime("%B %-d, %Y") %>. If you weren't expecting it, ignore this email and nothing happens.
+This link works once and expires <%= @invitation.organization.local_time(@invitation.expires_at, "%B %-d, %Y") %>. If you weren't expecting it, ignore this email and nothing happens.

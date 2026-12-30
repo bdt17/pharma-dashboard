@@ -8,7 +8,7 @@ Product:  <%= @batch.name %>
 Vehicle:  <%= @event.vehicle.name.presence || @event.vehicle.identifier %>
 <% end -%>
 Reading:  <%= @event.trigger_temp.round(1) %>C
-Started:  <%= @event.started_at.strftime("%Y-%m-%d %H:%M %Z") %>
+Started:  <%= @batch.organization.local_time(@event.started_at) %>
 
 Chain of custody: <%= batch_custody_logs_url(@batch) %>
 

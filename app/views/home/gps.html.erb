@@ -45,7 +45,7 @@
                 <% end %>
               </td>
               <td class="px-4 py-2.5 mono"><%= vehicle.speed ? "#{vehicle.speed.round(1)} mph" : "—" %></td>
-              <td class="px-4 py-2.5 mono text-ink-soft"><%= vehicle.last_ping_at&.strftime("%Y-%m-%d %H:%M") || "never" %></td>
+              <td class="px-4 py-2.5 mono text-ink-soft"><%= local_time(vehicle.last_ping_at) || "never" %></td>
               <td class="px-4 py-2.5 text-right">
                 <% if policy(vehicle).update? %>
                   <%= link_to "Manage", edit_vehicle_path(vehicle), class: "text-[12px] text-accent-600 hover:text-accent-700" %>

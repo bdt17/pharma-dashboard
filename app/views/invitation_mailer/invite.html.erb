@@ -9,6 +9,6 @@
 </p>
 <p style="font-size:14px;"><%= link_to "Accept the invitation", @url %></p>
 <p style="font-size:12px;color:#5b6b7c;">
-  This link works once and expires <%= @invitation.expires_at.to_date.strftime("%B %-d, %Y") %>.
+  This link works once and expires <%= @invitation.organization.local_time(@invitation.expires_at, "%B %-d, %Y") %>.
   If you weren't expecting it, ignore this email and nothing happens.
 </p>

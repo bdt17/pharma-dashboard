@@ -136,16 +136,15 @@ class AlertSettingsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to alert_settings_path
   end
 
-  test "an admin can turn quiet hours on and set the timezone together" do
+  test "an admin can turn quiet hours on" do
     enable_sms
     sign_in @admin
 
-    patch alert_quiet_hours_url, params: { organization: { sms_quiet_hours_enabled: "1", time_zone: "Pacific Time (US & Canada)" } }
+    patch alert_quiet_hours_url, params: { organization: { sms_quiet_hours_enabled: "1" } }
 
     assert_redirected_to alert_settings_path
     @organization.reload
     assert @organization.sms_quiet_hours_enabled?
-    assert_equal "Pacific Time (US & Canada)", @organization.time_zone
     follow_redirect!
     assert_match "Quiet hours are on", response.body
   end
@@ -172,15 +171,32 @@ class AlertSettingsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to alert_settings_path
   end
 
-  test "an invalid timezone is rejected with a clear error, not silently dropped" do
-    enable_sms
+  test "an admin sets the time zone on any plan, and pages follow it" do
     sign_in @admin
+    get alert_settings_url
+    assert_match "Now set to <strong>Arizona</strong>", response.body
 
-    patch alert_quiet_hours_url, params: { organization: { sms_quiet_hours_enabled: "1", time_zone: "Not/AZone" } }
+    patch alert_time_zone_url, params: { organization: { time_zone: "Pacific Time (US & Canada)" } }
 
-    assert_not @organization.reload.sms_quiet_hours_enabled?
+    assert_equal "Pacific Time (US & Canada)", @organization.reload.time_zone
+    follow_redirect!
+    assert_match "Times now show in Pacific Time", response.body
+  end
+
+  test "an invalid time zone is rejected with a clear error, not silently dropped" do
+    sign_in @admin
+    patch alert_time_zone_url, params: { organization: { time_zone: "Not/AZone" } }
+
+    assert_nil @organization.reload.time_zone
     follow_redirect!
     assert_match "is not included in the list", response.body
+  end
+
+  test "a non-admin cannot change the time zone" do
+    sign_in @dispatcher
+    patch alert_time_zone_url, params: { organization: { time_zone: "Pacific Time (US & Canada)" } }
+
+    assert_nil @organization.reload.time_zone
   end
 
   test "an admin can turn all-clear texts on and off" do

@@ -34,6 +34,9 @@ class Organization < ApplicationRecord
   SMS_QUIET_HOURS_START = 21
   SMS_QUIET_HOURS_END = 7
 
+  DEFAULT_TIME_ZONE = "Arizona".freeze
+  LOCAL_TIME_FORMAT = "%Y-%m-%d %H:%M %Z".freeze
+
   validates :name, presence: true
   validates :referral_code, uniqueness: true, allow_nil: true
   validates :verification_token, uniqueness: true, allow_nil: true
@@ -151,12 +154,21 @@ class Organization < ApplicationRecord
     added_a_vehicle? && logged_a_batch? && generated_a_packet?
   end
 
-  # The organization's timezone, or UTC as the honest default for one
-  # that's never set it -- the app ran entirely on UTC before this
-  # feature existed, so "unset" has always meant UTC in practice, not
-  # "unknown."
-  def time_zone_or_utc
-    ActiveSupport::TimeZone[time_zone.presence || "UTC"] || ActiveSupport::TimeZone["UTC"]
+  # The zone people at this organization read times in. Unset means Arizona,
+  # where the pharmacies we serve are; it is changed on the Alerts page.
+  def local_zone
+    ActiveSupport::TimeZone[time_zone.presence || DEFAULT_TIME_ZONE] || ActiveSupport::TimeZone[DEFAULT_TIME_ZONE]
+  end
+
+  # For anything a person reads: screens, PDFs, emails, texts. Storage,
+  # webhooks and the CSV export stay in UTC, which their ISO 8601 says.
+  def local_time(time, format = LOCAL_TIME_FORMAT)
+    time&.in_time_zone(local_zone)&.strftime(format)
+  end
+
+  # The calendar date at the pharmacy: 01:00 UTC is still the day before.
+  def local_date(time)
+    time&.in_time_zone(local_zone)&.to_date
   end
 
   # Whether `time` (default now) falls inside this org's local quiet
@@ -167,7 +179,7 @@ class Organization < ApplicationRecord
   def sms_quiet_hours_active?(time = Time.current)
     return false unless sms_quiet_hours_enabled?
 
-    local_hour = time.in_time_zone(time_zone_or_utc).hour
+    local_hour = time.in_time_zone(local_zone).hour
     local_hour >= SMS_QUIET_HOURS_START || local_hour < SMS_QUIET_HOURS_END
   end
 
@@ -179,7 +191,7 @@ class Organization < ApplicationRecord
   # true; callers don't need to branch on which side of midnight `time`
   # falls on themselves.
   def sms_quiet_hours_end_at(time = Time.current)
-    local = time.in_time_zone(time_zone_or_utc)
+    local = time.in_time_zone(local_zone)
     end_of_window = local.change(hour: SMS_QUIET_HOURS_END, min: 0, sec: 0)
     end_of_window += 1.day if end_of_window <= local
     end_of_window

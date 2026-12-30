@@ -31,12 +31,23 @@ class PdfChainOfCustodyGenerator
 
   attr_reader :batch
 
+  delegate :organization, to: :batch
+  delegate :local_time, to: :organization
+
+  # Stored as an ISO 8601 string. Older records could hold anything, so an
+  # unreadable one is printed as it is.
+  def signed_at_label(value)
+    local_time(Time.zone.parse(value.to_s)) || value
+  rescue ArgumentError
+    value
+  end
+
   def header(pdf)
     pdf.fill_color "003366"
     pdf.text "Chain of Custody Report", size: 24, style: :bold
     pdf.fill_color "000000"
     pdf.move_down 4
-    pdf.text "Generated #{Time.current.strftime('%Y-%m-%d %H:%M %Z')}", size: 9, color: "666666"
+    pdf.text "Generated #{local_time(Time.current)}. Times are #{organization.local_zone.tzinfo.name}.", size: 9, color: "666666"
     if batch.sample?
       pdf.move_down 4
       pdf.text "SAMPLE DATA - not a real shipment or record", size: 11, style: :bold, color: "B45309"
@@ -128,8 +139,8 @@ class PdfChainOfCustodyGenerator
     rows = [ [ "Started", "Ended", "Duration", "Direction", "Peak", "Readings" ] ]
     events.each do |event|
       rows << [
-        event.started_at.strftime("%Y-%m-%d %H:%M"),
-        event.ended_at ? event.ended_at.strftime("%Y-%m-%d %H:%M") : "ongoing",
+        local_time(event.started_at),
+        local_time(event.ended_at) || "ongoing",
         humanized_duration(event.duration),
         event.direction,
         "#{event.peak_temp}°C",
@@ -151,7 +162,7 @@ class PdfChainOfCustodyGenerator
     rows = [ [ "Time", "Temperature", "Location" ] ]
     excursions.each do |reading|
       rows << [
-        reading.recorded_at&.strftime("%Y-%m-%d %H:%M") || "-",
+        local_time(reading.recorded_at) || "-",
         "#{reading.temp}°C",
         reading.lat && reading.lng ? "#{reading.lat.round(4)}, #{reading.lng.round(4)}" : "-"
       ]
@@ -186,7 +197,7 @@ class PdfChainOfCustodyGenerator
       rows = [ [ "Time", "Action", "Handler", "Location", "Temp", "Notes" ] ]
       logs.each do |log|
         rows << [
-          log.timestamp&.strftime("%Y-%m-%d %H:%M") || "-",
+          local_time(log.timestamp) || "-",
           log.action_type,
           [ log.handler_name, log.recorded_by && "(recorded by #{log.recorded_by.name.presence || log.recorded_by.email})" ].compact.join("\n"),
           [ log.location, (log.gps? && !log.location.to_s.include?(log.gps_label) ? "GPS #{log.gps_label}" : nil) ].compact.join("\n"),
@@ -227,7 +238,7 @@ class PdfChainOfCustodyGenerator
       # forces a clean baseline instead of relying on Prawn's implicit
       # line-height advance.
       pdf.move_down 2
-      pdf.text [ data["signed_at"], data["ip_address"] ].compact.join(" from "), size: 8, color: "666666"
+      pdf.text [ signed_at_label(data["signed_at"]), data["ip_address"] ].compact.join(" from "), size: 8, color: "666666"
       pdf.move_down 4
 
       image_bytes = decode_signature_image(data["image"])
@@ -263,7 +274,7 @@ class PdfChainOfCustodyGenerator
     else
       rows = [ [ "Time", "User", "Event" ] ]
       logs.each do |log|
-        rows << [ log.created_at.strftime("%Y-%m-%d %H:%M"), log.user.email, log.event ]
+        rows << [ local_time(log.created_at), log.user.email, log.event ]
       end
       pdf.table(rows, header: true, cell_style: { size: 9, padding: 5 }, width: pdf.bounds.width) do
         row(0).background_color = "e5e7eb"

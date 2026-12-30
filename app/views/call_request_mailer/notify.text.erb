@@ -4,7 +4,7 @@ Name:      <%= @call_request.name %>
 Email:     <%= @call_request.email %>
 Pharmacy:  <%= @call_request.pharmacy_name.presence || "—" %>
 Phone:     <%= @call_request.phone.presence || "—" %>
-Submitted: <%= @call_request.created_at.strftime("%Y-%m-%d %H:%M %Z") %>
+Submitted: <%= @call_request.created_at.in_time_zone(Organization::DEFAULT_TIME_ZONE).strftime("%Y-%m-%d %H:%M %Z") %>
 
 <% if @call_request.message.present? -%>
 Message:

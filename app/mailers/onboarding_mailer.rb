@@ -35,7 +35,7 @@ class OnboardingMailer < ApplicationMailer
     @user = user
     @organization = user.organization
     @subscription = subscription
-    @ends_on = subscription.current_period_end.to_date
+    @ends_on = @organization.local_date(subscription.current_period_end)
     @plan_name = subscription.plan&.name
     @vehicles = @organization.vehicles.real.count
     @batches = @organization.batches.real.count
