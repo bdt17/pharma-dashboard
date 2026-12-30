@@ -27,12 +27,13 @@ module SubscriptionPlan
     contact_sales: false,
     tagline: "The full record for a pharmacy moving product occasionally.",
     features: [
-      "Live GPS fleet tracking",
-      "Signed, time-stamped chain-of-custody log",
+      "Location recorded at each pickup and delivery",
+      "Vehicle positions between stops, if you add a GPS tracker",
+      "Time-stamped chain-of-custody log, signed at delivery",
       "Proof-of-delivery signature capture",
       "Audit trail and compliance dashboard",
       "15 Compliance Packets per month",
-      "Public DSCSA verification badge",
+      "Public \"custody records active\" badge",
       "Unlimited team members",
       "Email support, one business day"
     ]
@@ -48,6 +49,7 @@ module SubscriptionPlan
     features: [
       "Everything in Starter",
       "60 Compliance Packets per month",
+      "Temperature alerts by text, if you add a temperature tracker",
       "A scheduled onboarding call",
       "Priority email support"
     ]
@@ -63,6 +65,7 @@ module SubscriptionPlan
     features: [
       "Everything in Pro",
       "Unlimited Compliance Packets",
+      "Webhooks to your own systems",
       "A quarterly compliance review call",
       "20% off the fractional compliance officer retainer"
     ]

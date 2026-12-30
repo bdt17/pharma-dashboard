@@ -22,7 +22,7 @@
     <div class="flex flex-col gap-4">
       <span class="eyebrow">Integrity model</span>
       <h2 class="text-[28px]">Custody events are added, not edited.</h2>
-      <p class="text-[15px] text-ink-soft">The app has no way to edit or delete a recorded handoff. A correction is a new entry, and the original stays. An audit trail records who did what and when, across the whole organization.</p>
+      <p class="text-[15px] text-ink-soft">The app has no way to edit or delete a recorded handoff. A correction is a new entry, and the original stays. An audit trail records custody events, packets and team changes, with who and when.</p>
       <p class="text-[15px] text-ink-soft">Each Compliance Packet is issued with a SHA-256 fingerprint of the exact PDF, and each new version also records the fingerprint of the one before it. If a copy of a packet has been changed, its fingerprint no longer matches ours.</p>
     </div>
     <div class="card p-6 bg-[#fbfcfd]">
@@ -67,7 +67,7 @@
         "Secret scanning on every commit to the repository",
       ]],
       ["Access control & audit", [
-        "Policy-based authorization on every action, with per-organization data scoping",
+        "Role-based permissions, with per-organization data scoping",
         "Append-only audit trail of user events, visible on the Compliance screen",
         "Custody events can be added in the app, not edited or deleted",
       ]],
@@ -101,7 +101,7 @@
     </div>
     <div class="flex flex-col gap-3">
       <h3 class="text-[20px]">DSCSA</h3>
-      <p class="text-[14px] text-ink-soft">Custody-event logging and per-shipment compliance packets give dispensers an audit-ready record of what happened in transit &mdash; the documentation that matters <% if DscsaDeadline.passed? %>now that the small-dispenser exemption has ended<% else %>today, and more so when the small-dispenser exemption ends on <%= DscsaDeadline.label %><% end %>. It does not replace a wholesaler&rsquo;s serialization system.</p>
+      <p class="text-[14px] text-ink-soft">Custody-event logging and per-shipment compliance packets give dispensers an audit-ready record of each handoff &mdash; the documentation that matters <% if DscsaDeadline.passed? %>now that the small-dispenser exemption has ended<% else %>today, and more so when the small-dispenser exemption ends on <%= DscsaDeadline.label %><% end %>. It does not replace a wholesaler&rsquo;s serialization system.</p>
     </div>
   </div>
 </section>

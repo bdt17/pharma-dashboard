@@ -20,7 +20,7 @@ class DscsaAssessmentMailer < ApplicationMailer
   def follow_up_day3(assessment)
     @assessment = assessment
     @gap = priority_gap(assessment)
-    @platform_solved = DscsaAssessment.closed_by_platform?(@gap)
+    @platform_help = DscsaAssessment.platform_help_for(@gap)
     @unsubscribe_url = unsubscribe_url_for(assessment.email)
 
     mail(to: assessment.email, subject: "Closing the #{@gap[:category].downcase} gap")
@@ -36,11 +36,11 @@ class DscsaAssessmentMailer < ApplicationMailer
   private
 
   # The gap to lead with in the day-3 email: prefer one the platform
-  # itself closes (a trial converts directly) over one that needs a
+  # helps with (a trial converts directly) over one that needs a
   # written process or the compliance-officer retainer. Falls back to
-  # whatever gap is first if every gap is platform-solvable or none are.
+  # whatever gap is first if every gap is one the platform helps with or none are.
   def priority_gap(assessment)
     gaps = assessment.gaps
-    gaps.find { |g| DscsaAssessment.closed_by_platform?(g) } || gaps.first
+    gaps.find { |g| DscsaAssessment.helped_by_platform?(g) } || gaps.first
   end
 end

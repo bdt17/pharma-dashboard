@@ -64,8 +64,8 @@
             </div>
             <p class="text-[13.5px] text-ink-soft"><%= q[:gap] %></p>
             <p class="text-[13px] text-accent-700">
-              <% if DscsaAssessment.closed_by_platform?(q) %>
-                Pharma Transport closes this directly &mdash; it&rsquo;s core to the platform.
+              <% if DscsaAssessment.helped_by_platform?(q) %>
+                <%= DscsaAssessment.platform_help_for(q) %>
               <% else %>
                 Your fractional compliance officer owns this: written, maintained, and monitored.
               <% end %>
@@ -94,8 +94,7 @@
       <div class="card p-6 flex flex-col gap-3">
         <h3 class="font-sans text-[15px] font-semibold">Start with the platform</h3>
         <p class="text-[13.5px] text-ink-soft">
-          Chain of custody, temperature monitoring, and 6-year retrievable records &mdash; live in
-          production, 14-day free trial.
+          Delivery records with a signature, time, place and temperature. 14-day free trial, card required.
         </p>
         <%= link_to "Start free trial", new_user_registration_path, class: "btn btn-primary btn-sm self-start" %>
       </div>

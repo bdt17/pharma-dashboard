@@ -85,7 +85,7 @@
     <% if @plans.present? %>
       <h2 class="text-[17px] font-sans font-semibold mb-3">Available plans</h2>
       <p class="text-[13px] text-ink-faint mb-3">
-        Every plan starts with a <%= StripeBilling::TRIAL_PERIOD_DAYS %>-day free trial — you won't be charged until it ends.
+        Every plan starts with a <%= StripeBilling::TRIAL_PERIOD_DAYS %>-day free trial. You need a card to start, and it isn't charged until the trial ends.
       </p>
       <%= render "shared/deadline_offer", class: "mb-3" %>
       <% if Time.current <= StripeBilling.founding_offer_cutoff %>
@@ -176,7 +176,7 @@
     <h2 class="text-[17px] font-sans font-semibold">Share Pharma Transport</h2>
 
     <div>
-      <div class="text-[13px] text-ink-faint mb-1">Your referral code — give it to another pharmacy and you both get a free month once they subscribe</div>
+      <div class="text-[13px] text-ink-faint mb-1">Your referral code — give it to another pharmacy and once they become a paying customer they get a free month, and so do you if your plan is active</div>
       <code class="bg-paper border border-line rounded px-3 py-1.5 inline-block mono text-[13px]"><%= current_organization.referral_code %></code>
     </div>
 

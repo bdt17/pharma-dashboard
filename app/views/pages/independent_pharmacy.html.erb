@@ -1,6 +1,6 @@
 <% content_for :full_bleed, "1" %>
 <% content_for :title, "For Independent Pharmacies — Pharma Transport" %>
-<% content_for :meta_description, "Mail-order can ship cheaper. It can't hand a refrigerated medication to a patient in person with a signed, temperature-verified record. Pharma Transport makes your local delivery provable." %>
+<% content_for :meta_description, "Mail-order can ship cheaper. It can't hand a refrigerated medication over in person with a signature and a recorded temperature. Pharma Transport makes your local delivery provable." %>
 
 <%# Comparison copy says "mail-order pharmacies", never a brand name --
     naming a competitor invites trademark complaints and gets paid-search
@@ -18,8 +18,8 @@
       <h1 class="text-[30px] sm:text-[44px] leading-[1.1]">Compete with mail-order: prove the care they can&rsquo;t.</h1>
       <p class="text-[17px] text-ink-soft">
         Mail-order can ship prescriptions cheaper than you. What it can&rsquo;t do is hand a
-        refrigerated medication to a patient in person, with a signed, temperature-verified
-        record of every step. That local handoff is your edge. Pharma Transport makes it provable,
+        refrigerated medication to the nurse at a care facility, with a signature and a recorded
+        temperature. That local handoff is your edge. Pharma Transport makes it provable,
         and keeps the custody and cold-chain records that matter more as DSCSA tightens on small
         pharmacies, starting at $<%= @starter_monthly %>/month.
       </p>
@@ -27,7 +27,7 @@
         <%= link_to "Start free trial", new_user_registration_path, class: "btn btn-primary" %>
         <a class="btn btn-secondary" href="<%= assessment_link %>">Take the free readiness check</a>
       </div>
-      <p class="text-[12.5px] text-ink-faint"><%= StripeBilling::TRIAL_PERIOD_DAYS %>-day free trial. Priced per compliance packet, not per seat.</p>
+      <p class="text-[12.5px] text-ink-faint"><%= StripeBilling::TRIAL_PERIOD_DAYS %>-day free trial, card required. Priced per compliance packet, not per seat.</p>
       <%= render "shared/deadline_offer" %>
     </div>
   </div>
@@ -45,8 +45,8 @@
        "Mail-order competes on convenience. You win on a human handoff. Every delivery becomes a signed, timestamped custody record &mdash; proof of care a mailbox can&rsquo;t produce.",
        "Time-stamped custody log &middot; drawn signature"],
       ["Cold chain is mail-order&rsquo;s weak spot.",
-       "Refrigerated medications sitting in a mailbox worry patients and prescribers. Show that the insulin never got warm, and what you did if a shipment ever left range.",
-       "Continuous 2&ndash;8&nbsp;&deg;C monitoring &middot; SMS excursion alerts"],
+       "Refrigerated medications sitting in a mailbox worry patients and prescribers. Record the temperature at pickup and at the door. Add a temperature tracker to see what happened in between.",
+       "Temperature at each stop &middot; monitoring and alerts with a tracker"],
       ["The chains have a compliance department. Now you do too.",
        "Large chains have teams for DSCSA. You have one stretched pharmacist. Pharma Transport produces the audit-ready paperwork for every shipment, and a fractional compliance officer is there for the rest.",
        "Compliance packet PDF &middot; optional retainer"],
@@ -69,8 +69,8 @@
   </div>
   <p class="text-[13.5px] text-ink-soft mt-8 max-w-[70ch]">
     <strong>Security that&rsquo;s real, not marketing:</strong> two-factor login is mandatory for
-    pharmacists and admins, login secrets and device keys are encrypted, and every action goes into
-    an audit log an inspector can read. <%= link_to "How it&rsquo;s built".html_safe, security_path, class: "underline" %>.
+    pharmacists and admins, two-factor secrets are encrypted, device keys are hashed, and custody events, packets
+    and team changes go into an audit log you can export. <%= link_to "How it&rsquo;s built".html_safe, security_path, class: "underline" %>.
   </p>
 </section>
 
@@ -83,8 +83,8 @@
     </div>
     <p class="text-[15px] text-ink-soft">
       A general carrier tells you where a package was scanned. It doesn&rsquo;t record who handed it to
-      whom, a signature at the door, the temperature in transit, or a compliance packet an inspector will
-      accept. Use your own driver or any courier &mdash; Pharma Transport is the record that travels with
+      whom, a signature at the door, or the temperature at handoff, and it doesn&rsquo;t put them in one
+      document you can hand to an inspector. Use your own driver or any courier &mdash; Pharma Transport is the record that travels with
       the box.
     </p>
   </div>
@@ -101,7 +101,9 @@
       ["We&rsquo;re too small to need this.",
        "The exemption small pharmacies have been working under was written for pharmacies your size, and #{DscsaDeadline.passed? ? "it ended on #{DscsaDeadline.label}" : "the FDA has extended it only to #{DscsaDeadline.label}, while parts of DSCSA already apply"}. Small pharmacies are exactly who this is for."],
       ["Our wholesaler already has a portal.",
-       "That covers the product until it reaches you. Pharma Transport covers the last mile: custody, temperature, and a signature all the way to the patient&rsquo;s door."],
+       "That covers the product until it reaches you. Pharma Transport covers the last mile: custody, temperature, and a signature at the facility&rsquo;s door."],
+      ["Can we use it for home deliveries?",
+       "Not to record patient details. We don&rsquo;t currently sign HIPAA business associate agreements, so today it fits deliveries to facilities such as nursing homes, clinics and group homes."],
       ["What if you go out of business?",
        "Your audit log exports as CSV and every shipment&rsquo;s compliance packet downloads as a PDF, any time. You&rsquo;re never locked in."],
       ["We can&rsquo;t afford another subscription.",

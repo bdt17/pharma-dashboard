@@ -18,19 +18,23 @@ class RackAttackTest < ActionDispatch::IntegrationTest
   end
 
   test "throttles repeated login attempts from the same IP" do
-    11.times do
-      post user_session_path, params: { user: { email: "nobody@example.com", password: "wrong" } }
+    freeze_time do
+      11.times do
+        post user_session_path, params: { user: { email: "nobody@example.com", password: "wrong" } }
+      end
     end
 
     assert_response :too_many_requests
   end
 
   test "throttles repeated signup attempts from the same IP" do
-    6.times do |n|
-      post user_registration_path, params: {
-        user: { organization_name: "Org #{n}", email: "signup#{n}@example.com",
-                password: "password123!", password_confirmation: "password123!", terms_accepted: "1" }
-      }
+    freeze_time do
+      6.times do |n|
+        post user_registration_path, params: {
+          user: { organization_name: "Org #{n}", email: "signup#{n}@example.com",
+                  password: "password123!", password_confirmation: "password123!", terms_accepted: "1" }
+        }
+      end
     end
 
     assert_response :too_many_requests
@@ -115,7 +119,7 @@ class RackAttackTest < ActionDispatch::IntegrationTest
   test "a trailing slash or format extension doesn't dodge the login throttle" do
     %w[/users/sign_in/ /users/sign_in.json //users/sign_in].each_with_index do |path, round|
       Rack::Attack.reset! if round.positive?
-      11.times { post path, params: { user: { email: "nobody@example.com", password: "wrong" } } }
+      freeze_time { 11.times { post path, params: { user: { email: "nobody@example.com", password: "wrong" } } } }
       assert_response :too_many_requests, "#{path} was not throttled"
     end
   end
