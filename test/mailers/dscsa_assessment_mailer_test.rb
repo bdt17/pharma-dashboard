@@ -24,7 +24,7 @@ class DscsaAssessmentMailerTest < ActionMailer::TestCase
     end
   end
 
-  test "follow_up_day3 leads with a platform-solved gap over a process gap" do
+  test "follow_up_day3 leads with a gap the platform helps with over a process gap" do
     assessment = build_assessment(default: "yes", custody: "no", sops: "no")
 
     mail = DscsaAssessmentMailer.follow_up_day3(assessment)
@@ -32,7 +32,7 @@ class DscsaAssessmentMailerTest < ActionMailer::TestCase
     [ mail.html_part, mail.text_part ].each do |part|
       body = part.body.encoded
       assert_match "Chain of custody", body
-      assert_match "Pharma Transport closes it", body
+      assert_match "Pharma Transport records each handoff", body.squish
       refute_match "fractional compliance officer", body
     end
   end

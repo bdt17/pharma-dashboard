@@ -119,8 +119,7 @@ class DscsaReadinessReport
     pdf.move_down 4
     labelled(pdf, "Requirement", question[:gap])
     labelled(pdf, "First step", DscsaAssessment.next_step_for(question))
-    labelled(pdf, "Who closes it", DscsaAssessment.closed_by_platform?(question) ?
-      "Software. Pharma Transport records this automatically for every shipment." :
+    labelled(pdf, "What helps", DscsaAssessment.platform_help_for(question) ||
       "Process and paperwork. Your team, or a fractional compliance officer.")
     pdf.text "[  ] Done      Owner: ____________________      Target date: ____________", size: 9, color: MUTED
     pdf.move_down 14
@@ -142,8 +141,8 @@ class DscsaReadinessReport
   def closing(pdf)
     keep_together(pdf, 130)
     section_heading(pdf, "Closing the gaps")
-    pdf.text "Pharma Transport handles chain of custody, cold-chain monitoring, and six-year retrievable records " \
-             "for every shipment, with a #{StripeBilling::TRIAL_PERIOD_DAYS}-day free trial. For SOPs, trading-partner " \
+    pdf.text "Pharma Transport keeps your delivery records: who handed over what, when and where, with a signature at " \
+             "delivery. The #{StripeBilling::TRIAL_PERIOD_DAYS}-day free trial needs a card. For SOPs, trading-partner " \
              "checks, and the suspect-product process, a fractional compliance officer can own the work.",
              size: 10.5, leading: 2
     pdf.move_down 8

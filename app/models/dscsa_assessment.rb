@@ -56,9 +56,14 @@ class DscsaAssessment < ApplicationRecord
     "coldchain" => "Monitor refrigerated shipments continuously, and write down what staff do when a reading leaves 2–8 °C: who is alerted, what happens to the product, and how it's documented."
   }.freeze
 
-  # Gaps the platform closes directly; the rest are process and paperwork
-  # for the compliance-officer retainer.
-  PLATFORM_KEYS = %w[custody coldchain records].freeze
+  # Gaps the platform helps with, and exactly how far that goes. The rest
+  # are process and paperwork for the compliance-officer retainer. Shown on
+  # the result page, in the action-plan PDF and in the day-3 email.
+  PLATFORM_HELP = {
+    "custody" => "Pharma Transport records each handoff your driver logs, with a signature at delivery.",
+    "coldchain" => "Pharma Transport records the temperature your driver enters at each stop. Continuous monitoring and alerts need a tracker with a temperature sensor.",
+    "records" => "Pharma Transport keeps your delivery records. It doesn't store DSCSA transaction information or statements, so keep those in your wholesaler's portal or another system."
+  }.freeze
 
   # Asked for context, not scored: a "no" here means the exemption never
   # applied and the full requirements are already in force. The prompt is
@@ -141,8 +146,12 @@ class DscsaAssessment < ApplicationRecord
     NEXT_STEPS.fetch(question[:key])
   end
 
-  def self.closed_by_platform?(question)
-    PLATFORM_KEYS.include?(question[:key])
+  def self.helped_by_platform?(question)
+    PLATFORM_HELP.key?(question[:key])
+  end
+
+  def self.platform_help_for(question)
+    PLATFORM_HELP[question[:key]]
   end
 
   # False = the exemption never applied, so the full requirements are

@@ -73,10 +73,11 @@
         <span class="badge badge-accent w-fit">The platform</span>
         <h3 class="font-sans text-[17px] font-semibold">Chain of custody, cold chain, records</h3>
         <p class="text-[14px] text-ink-soft">
-          Live GPS fleet tracking, a signed, time-stamped custody log, proof-of-delivery
-          signatures, continuous temperature monitoring, and an audit trail &mdash; generated as
-          you ship, not reconstructed for an inspector. Every plan is the whole product,
-          starting at $<%= @starter_monthly %>/month with a 14-day free trial.
+          A time-stamped custody log, proof-of-delivery signatures, the location and
+          temperature at each stop, and an audit trail &mdash; generated as
+          you ship, not reconstructed for an inspector. Vehicle tracking and continuous temperature
+          monitoring need a tracker. Plans start at $<%= @starter_monthly %>/month with a 14-day free
+          trial (card required).
         </p>
         <a class="btn btn-secondary w-fit" href="<%= pricing_path %>">See pricing</a>
       </div>
@@ -102,7 +103,7 @@
       <span class="eyebrow">Why local pharmacies come out ahead</span>
       <h2 class="text-[22px] sm:text-[24px]">Mail-order can&rsquo;t document a handoff it never makes.</h2>
       <p class="text-[14px] text-ink-soft">
-        Signed custody and verified cold-chain records keep you audit-ready &mdash; and they&rsquo;re
+        Signed deliveries and temperature records help you answer an auditor&rsquo;s questions &mdash; and they&rsquo;re
         proof of the in-person care mail-order can&rsquo;t offer. Your records become your selling point.
       </p>
     </div>
@@ -135,11 +136,11 @@
       ["Is this just a sales pitch disguised as a quiz?",
        "The check scores all 8 requirement areas and shows every gap in plain English whether or not you ever talk to us. Where the platform or the retainer closes a specific gap, it says so &mdash; and where neither does, it says that too."],
       ["We&rsquo;re not sure if we need software or a person.",
-       "Most pharmacies need some of both. Custody, cold chain, and records are software problems; SOPs and verification process are usually not. The check&rsquo;s result page breaks down which is which for your specific answers."],
+       "Most pharmacies need some of both. Custody and delivery records are software problems; SOPs and verification process are usually not. The check&rsquo;s result page breaks down which is which for your specific answers."],
       ["The deadline moved. Why start now?",
        "Part of DSCSA applies today, and the FDA is still assessing small dispensers, so dates can move either way. Starting now means the #{DscsaDeadline::DATE.year} work is an upgrade to records you already keep, not a rebuild under time pressure."],
       ["How fast can we actually be ready?",
-       "The platform side is live the day you start a trial &mdash; GPS, custody logging, and packet generation from your first shipment. The process side depends on what&rsquo;s missing; a 20-minute call is enough to scope it."],
+       "The platform side is live the day you start a trial &mdash; custody logging, signatures, and packet generation from your first shipment. The process side depends on what&rsquo;s missing; a 20-minute call is enough to scope it."],
     ].each do |q, a| %>
       <div class="flex flex-col gap-1.5">
         <h3 class="font-sans text-[15px] font-semibold"><%== q %></h3>

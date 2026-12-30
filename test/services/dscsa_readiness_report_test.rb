@@ -23,7 +23,7 @@ class DscsaReadinessReportTest < ActiveSupport::TestCase
     assert_includes text, "Chain of custody"
     assert_includes text, "Written procedures"
     assert_includes text, "have every staff member sign"
-    assert_includes text, "Pharma Transport records this automatically"
+    assert_includes text, "Pharma Transport records each handoff"
     assert_includes text, "Already in place"
     assert_includes text, "Cold chain"
     assert_includes text, "https://example.test/r/#{assessment.token}"

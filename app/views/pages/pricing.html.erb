@@ -1,6 +1,6 @@
 <% content_for :full_bleed, "1" %>
 <% content_for :title, "Pricing — Pharma Transport" %>
-<% content_for :meta_description, "Pharma Transport pricing: Starter, Pro, Compliance, and Enterprise plans for pharmaceutical fleet tracking and DSCSA chain-of-custody documentation. 14-day free trial." %>
+<% content_for :meta_description, "Pharma Transport pricing: Starter, Pro, Compliance, and Enterprise plans for pharmacy delivery records and chain-of-custody documentation. 14-day free trial." %>
 
 <%
   # Match each tier to its live Stripe monthly price, if pricing is published.
@@ -15,8 +15,8 @@
     <h1 class="text-[30px] sm:text-[40px]">Simple, transparent pricing.</h1>
     <p class="text-[17px] text-ink-soft max-w-[56ch]">
       Priced on Compliance Packet volume &mdash; not per truck or per seat. Every
-      plan is the whole product and starts with a
-      <%= StripeBilling::TRIAL_PERIOD_DAYS %>-day free trial; you won&rsquo;t be charged until it ends.
+      plan has custody records and signatures, and starts with a
+      <%= StripeBilling::TRIAL_PERIOD_DAYS %>-day free trial. You need a card to start, and it isn&rsquo;t charged until the trial ends.
     </p>
   </div>
 </section>
@@ -129,9 +129,11 @@
   <div class="grid gap-6 md:grid-cols-2 md:gap-x-10">
     <% [
       ["What&rsquo;s the difference between the plans?",
-       "Only Compliance Packet volume and support. Every plan is the whole product &mdash; GPS, custody log, signatures, audit trail, verification badge. Starter includes 15 packets a month, Pro 60, Compliance unlimited."],
+       "Compliance Packet volume, support, and two features: temperature alerts by text need Pro or higher, and webhooks need Compliance or higher. Every plan has the custody log, signatures, audit trail and public status badge. Starter includes 15 packets a month, Pro 60, Compliance unlimited."],
+      ["Do we need any hardware?",
+       "Not to start. A driver&rsquo;s phone records the signature, time, place and temperature at each stop. Vehicle tracking between stops, continuous temperature monitoring and automatic temperature alerts need a compatible tracker, which we don&rsquo;t supply."],
       ["Is the trial limited?",
-       "No. Full product for #{StripeBilling::TRIAL_PERIOD_DAYS} days &mdash; real GPS, real custody logging, real packet generation. No card charged until it ends."],
+       "No. You get #{StripeBilling::TRIAL_PERIOD_DAYS} days &mdash; the features of the plan you pick, including packets. We ask for a card to start, and don&rsquo;t charge it until the trial ends."],
       ["What counts as a seat?",
        "Nothing &mdash; team members are unlimited on every plan. Pricing doesn&rsquo;t scale with drivers or vehicles."],
       ["Can we change plans or cancel?",

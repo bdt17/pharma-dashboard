@@ -7,11 +7,10 @@
 <p style="font-size:14px; color:#444;"><%= @gap[:gap] %></p>
 <p style="font-size:14px;"><strong>A first step you can take this week:</strong> <%= DscsaAssessment.next_step_for(@gap) %></p>
 
-<% if @platform_solved %>
+<% if @platform_help %>
   <p style="font-size:14px;">
-    <%= link_to "See how Pharma Transport closes it", pricing_url %> &mdash; live GPS tracking,
-    a signed, time-stamped chain-of-custody log, and continuous cold-chain monitoring are the whole
-    product, not an add-on tier.
+    <%= @platform_help %>
+    <%= link_to "See plans and what each includes", pricing_url %>.
   </p>
 <% else %>
   <p style="font-size:14px;">
@@ -27,7 +26,7 @@
   <% else %>
     The FDA extended the small-dispenser exemption to <strong><%= DscsaDeadline.label %></strong> &mdash; a year to get this right rather than rushed. A 14-day free trial
   <% end %>
-  is enough to see whether this closes the gap for your pharmacy &mdash;
+  is enough to see whether it helps your pharmacy &mdash;
   <%= link_to "start one", new_user_registration_url %>.
 </p>
 
