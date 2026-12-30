@@ -1,8 +1,7 @@
 # The public DSCSA readiness self-assessment: a short questionnaire that
 # scores how ready a pharmacy is for the enhanced drug distribution
 # security requirements once the small-dispenser exemption ends, and points
-# each gap at how Pharma Transport (or the compliance-officer retainer)
-# closes it. An acquisition funnel -- no account required.
+# each gap at a first step and says how far Pharma Transport helps. An acquisition funnel -- no account required.
 # POST /dscsa-assessment is throttled in config/initializers/rack_attack.rb.
 class DscsaAssessmentsController < ApplicationController
   include BotProtection

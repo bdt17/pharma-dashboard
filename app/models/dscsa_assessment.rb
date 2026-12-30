@@ -57,7 +57,7 @@ class DscsaAssessment < ApplicationRecord
   }.freeze
 
   # Gaps the platform helps with, and exactly how far that goes. The rest
-  # are process and paperwork for the compliance-officer retainer. Shown on
+  # are process and paperwork the pharmacy does itself. Shown on
   # the result page, in the action-plan PDF and in the day-3 email.
   PLATFORM_HELP = {
     "custody" => "Pharma Transport records each handoff your driver logs, with a signature at delivery.",

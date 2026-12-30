@@ -120,7 +120,7 @@ class DscsaReadinessReport
     labelled(pdf, "Requirement", question[:gap])
     labelled(pdf, "First step", DscsaAssessment.next_step_for(question))
     labelled(pdf, "What helps", DscsaAssessment.platform_help_for(question) ||
-      "Process and paperwork. Your team, or a fractional compliance officer.")
+      "Process and paperwork for your team, or a compliance consultant you choose.")
     pdf.text "[  ] Done      Owner: ____________________      Target date: ____________", size: 9, color: MUTED
     pdf.move_down 14
   end
@@ -143,7 +143,7 @@ class DscsaReadinessReport
     section_heading(pdf, "Closing the gaps")
     pdf.text "Pharma Transport keeps your delivery records: who handed over what, when and where, with a signature at " \
              "delivery. The #{StripeBilling::TRIAL_PERIOD_DAYS}-day free trial needs a card. For SOPs, trading-partner " \
-             "checks, and the suspect-product process, a fractional compliance officer can own the work.",
+             "checks, and the suspect-product process, use the first steps above, or a compliance consultant you choose.",
              size: 10.5, leading: 2
     pdf.move_down 8
     if DeadlineOffer.active?

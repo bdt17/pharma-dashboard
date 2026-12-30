@@ -41,14 +41,8 @@ class PagesController < ApplicationController
   def security
   end
 
-  # Pitch page for the fractional-compliance-officer retainer -- a services
-  # offering alongside the subscription. The CTA is an intro call, not
-  # self-serve checkout, so there's no Stripe/plan data to load -- but
-  # see RetainerCapacity for the one real number this page does show:
-  # how many of the (deliberately capped at 5) retainer slots are open.
+  # Not offered yet. The page stays so old links work, and takes interest.
   def compliance_officer
-    @slots_available = RetainerCapacity.slots_available
-    @retainer_full = RetainerCapacity.full?
   end
 
   private

@@ -37,7 +37,7 @@ class DscsaAssessmentMailerTest < ActionMailer::TestCase
     end
   end
 
-  test "follow_up_day3 points a process-only gap at the compliance officer retainer" do
+  test "follow_up_day3 says plainly when a gap is process, not software" do
     assessment = build_assessment(default: "yes", sops: "no")
 
     mail = DscsaAssessmentMailer.follow_up_day3(assessment)
@@ -45,7 +45,8 @@ class DscsaAssessmentMailerTest < ActionMailer::TestCase
     [ mail.html_part, mail.text_part ].each do |part|
       body = part.body.encoded
       assert_match "Written procedures", body
-      assert_match "fractional compliance officer", body
+      assert_match "not something our software fixes", body.squish
+      refute_match "compliance officer", body
     end
   end
 

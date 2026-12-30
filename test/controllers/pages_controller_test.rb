@@ -30,45 +30,16 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", security_path
   end
 
-  test "compliance officer page is public and renders" do
+  test "the compliance officer page says it isn't offered yet, and nothing links to it" do
     get compliance_officer_url
     assert_response :success
-    assert_select "h1", text: /can.t hire one/
-  end
+    assert_select "h1", text: /offer this yet/
+    assert_select "a[href=?]", request_a_call_path(topic: "compliance_officer_waitlist")
 
-  def with_active_clients(value)
-    original = ENV["COMPLIANCE_OFFICER_ACTIVE_CLIENTS"]
-    value.nil? ? ENV.delete("COMPLIANCE_OFFICER_ACTIVE_CLIENTS") : ENV["COMPLIANCE_OFFICER_ACTIVE_CLIENTS"] = value.to_s
-    yield
-  ensure
-    original.nil? ? ENV.delete("COMPLIANCE_OFFICER_ACTIVE_CLIENTS") : ENV["COMPLIANCE_OFFICER_ACTIVE_CLIENTS"] = original
-  end
-
-  test "compliance officer page offers a real intro call while slots are open" do
-    with_active_clients(3) do
-      get compliance_officer_url
+    [ root_url, pricing_url, dscsa_2026_url, independent_pharmacy_url ].each do |url|
+      get url
+      assert_select "a[href=?]", compliance_officer_path, count: 0
     end
-
-    assert_response :success
-    assert_match "2 retainer slots open", response.body
-    assert_select "a[href=?]", request_a_call_path(topic: "compliance_officer"), text: /Book a 20-minute intro call/
-    assert_select "a[href=?]", request_a_call_path(topic: "compliance_officer_waitlist"), count: 0
-  end
-
-  test "compliance officer page switches to the waitlist once every slot is taken" do
-    with_active_clients(RetainerCapacity::TOTAL_SLOTS) do
-      get compliance_officer_url
-    end
-
-    assert_response :success
-    assert_match "Full", response.body
-    assert_select "a[href=?]", request_a_call_path(topic: "compliance_officer_waitlist"), text: "Join the waitlist"
-    assert_select "a[href=?]", request_a_call_path(topic: "compliance_officer"), count: 0
-  end
-
-  test "the home page teases the compliance officer service" do
-    get root_url
-    assert_select "a[href=?]", compliance_officer_path
   end
 
   test "the DSCSA 2026 landing page is public, renders, and points at the free check" do

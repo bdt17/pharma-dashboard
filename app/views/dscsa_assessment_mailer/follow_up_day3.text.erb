@@ -10,10 +10,8 @@ A first step you can take this week: <%= DscsaAssessment.next_step_for(@gap) %>
 <%= @platform_help %>
 See plans and what each includes: <%= pricing_url %>
 <% else %>
-This one's a process gap, not something software alone fixes -- it's exactly
-what the fractional compliance officer retainer is for: <%= compliance_officer_url %>
-A named professional who writes the SOPs and owns the answer, instead of it
-landing on you.
+This one's a process gap, not something our software fixes. The first step above
+is where to start.
 <% end %>
 
 <% if DscsaDeadline.passed? %>
