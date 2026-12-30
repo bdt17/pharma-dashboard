@@ -1,35 +1,58 @@
-# PHARMA TRANSPORT CLIENT DEMO SCRIPT (Feb 7, 2026)
+# Pharma Transport
 
-## 🎯 90-SECOND PITCH (Email/Phone)
+Delivery records for independent pharmacies. A driver records each pickup and
+delivery on their phone, and the pharmacy gets a PDF it can show when someone
+asks what happened.
 
-"Hi [Client], I've got Pharma Transport LIVE with:
+Live at [pharmatransport.org](https://pharmatransport.org). It's an early-stage
+product, built and run by Thomas Information Technology in Phoenix, Arizona.
 
-✅ **6 trucks tracking LIVE** in Phoenix = **$594 MRR** potential  
-✅ **FDA 21 CFR Part 11 compliant** Chain-of-Custody PDFs  
-✅ **Real-time GPS** + temp monitoring ready  
-✅ **$99/mo per truck** → scales to enterprise  
+## What it does
 
-**Can I screen-share the LIVE demo now?** 
-Live URLs ready → https://pharma-dashboard-beq2.onrender.com/
+- **Custody log.** Each handoff records who, when and where, with an optional
+  temperature. Deliveries need a signature. Corrections are added as new
+  entries; the app has no way to edit or delete a recorded one.
+- **Compliance Packets.** One PDF per shipment, versioned. Each version has a
+  SHA-256 fingerprint and records the fingerprint of the one before it.
+- **Trackers (optional).** With a compatible GPS or temperature tracker, it also
+  records positions and temperatures between stops and sends alerts when a
+  shipment leaves 2–8 °C.
+- **Accounts.** Team invitations, roles, an audit log, and two-factor login that
+  is mandatory for admins and pharmacists.
+- **DSCSA readiness check.** A free questionnaire with a downloadable action plan.
 
-## 🖥️ SCREEN SHARE DEMO (3 mins)
+## What it doesn't do
 
-**1. LANDING PAGE (30s)**
-- "Here's live metrics: 6 trucks = $594 MRR potential"
-- "FDA compliant → 21 CFR Part 11 ready" 
-- "Single click → billing"
+- It isn't a certification of compliance with DSCSA, 21 CFR Part 11 or any other
+  regulation. A packet is documentation.
+- It doesn't store DSCSA transaction information or replace a wholesaler's
+  serialization system.
+- It isn't for recording patient details. We don't currently sign HIPAA business
+  associate agreements.
 
-**2. BILLING PAGE (45s)**
-- "3 plans: $99/truck → $1999 enterprise"
-- "Live fleet shows PHX-001 at Sky Harbor, 45mph"
-- "Click GPS Basic → enterprise ready"
+More detail: [Security & compliance](https://pharmatransport.org/security).
 
-**3. PDF DEMO (45s)**
-- "/batches → Chain-of-Custody PDF download" 
-- "Immutable FDA audit trail = compliance WIN"
+## Running it locally
 
-**4. CLOSE (30s)**
-- "Start with 5 trucks = $495/mo?"
-- "Stripe checkout live → billing starts today"
+You need Ruby (see `.ruby-version`) and PostgreSQL. Set `PHARMA_DATABASE_HOST`,
+`PHARMA_DATABASE_USER` and `PHARMA_DATABASE_PASSWORD` if your database needs them.
 
-**DEMO URL:** https://pharma-dashboard-beq2.onrender.com/
+```sh
+bin/setup            # installs gems, prepares the database, starts the server
+bin/rails test       # test suite
+bundle exec rubocop  # style
+```
+
+The Stripe contract tests are skipped unless a mock server is running:
+
+```sh
+docker run --rm -p 127.0.0.1:12111:12111 stripe/stripe-mock:v0.208.0
+STRIPE_MOCK_URL=http://127.0.0.1:12111 bin/rails test test/contract
+```
+
+Built with Rails 8, PostgreSQL, Solid Queue and Tailwind CSS. Operating notes are
+in [RUNBOOK.md](RUNBOOK.md).
+
+## Reporting a security problem
+
+See [security.txt](https://pharmatransport.org/.well-known/security.txt).
