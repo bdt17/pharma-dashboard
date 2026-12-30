@@ -7,6 +7,10 @@
 # starting point for the business owner (and ideally counsel) to review
 # and adjust before it's relied on with real paying customers.
 class LegalController < ApplicationController
+  # When the wording of either page last changed -- update it with the text.
+  # Both pages used to print today's date on every visit.
+  UPDATED_ON = Date.new(2026, 8, 24)
+
   def terms
   end
 

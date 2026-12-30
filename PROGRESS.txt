@@ -1,10 +1,21 @@
 PHARMA DASHBOARD — SESSION PROGRESS & HANDOFF
-Last updated: 2026-12-29 (rev 48)
+Last updated: 2026-12-30 (rev 49)
 
 ====================================================================
 STATUS
 ====================================================================
-REV 48 (2026-12-29) -- READ THIS FIRST.
+REV 49 (2026-12-30) -- READ THIS FIRST.
+  - MERGED 2026-12-30:
+    #296  Times a person reads (screens, PDFs, emails, texts) are in the
+          organization's zone and labelled ("2026-12-30 14:00 MST").
+          Unset = Arizona. Set on the Alerts page, any plan. Use
+          local_time (LocalTimeHelper / Organization#local_time) for any
+          new time on a page. Stored times, webhooks and the CSV export
+          stay UTC. Trial-ending dates use the local day.
+  - THIS PR: Terms and Privacy show when their wording last changed
+    (LegalController::UPDATED_ON), not today's date.
+
+REV 48 (2026-12-29).
   - MERGED 2026-12-29 (all on green CI; Smoke + test_infosec pass after):
     #292  Security gems: action_text-trix, nokogiri, rubyzip, rdoc, jwt,
           bootsnap. New advisories had turned scan_ruby red on every
@@ -17,7 +28,7 @@ REV 48 (2026-12-29) -- READ THIS FIRST.
           (Subscription.update takes discounts:, not coupon:). A rejected
           referral reward now stays pending and retries; a metadata
           marker on the subscription stops a double reward.
-  - THIS PR: test/contract/ sends the app's real Stripe requests to
+    #295  test/contract/ sends the app's real Stripe requests to
     stripe-mock, which checks them against Stripe's API spec. Runs in the
     CI test job; skipped locally unless STRIPE_MOCK_URL is set (see the
     file). Gem audit workflow scans main's gems daily at 7am Arizona.
