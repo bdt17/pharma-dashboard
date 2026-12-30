@@ -1,5 +1,5 @@
 # Auto-generates a Compliance Packet when a delivery is recorded, so every
-# completed shipment ends up with its formal, hash-chained PDF without
+# completed shipment ends up with its formal, versioned PDF without
 # anyone remembering to click "Generate". Enqueued from
 # CustodyLogsController when a `delivered` custody event is saved.
 #
