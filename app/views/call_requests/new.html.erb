@@ -1,12 +1,12 @@
 <% content_for :full_bleed, "1" %>
 <% content_for :title, "Request a call — Pharma Transport" %>
-<% content_for :meta_description, "Ask a Pharma Transport compliance professional to call you. No account needed." %>
+<% content_for :meta_description, "Ask the founder of Pharma Transport to call you. No account needed." %>
 
 <section class="mx-auto max-w-2xl px-6 py-16">
   <div class="flex flex-col gap-3 mb-8">
     <span class="eyebrow">
-      <%= { "compliance_officer" => "Fractional compliance officer",
-            "compliance_officer_waitlist" => "Compliance officer waitlist",
+      <%= { "compliance_officer" => "Compliance officer service",
+            "compliance_officer_waitlist" => "Compliance officer service",
             "signature_log_waitlist" => "Audit-ready signature logs",
             "dscsa_assessment" => "DSCSA readiness",
             "enterprise" => "Enterprise plan",
@@ -17,12 +17,9 @@
       <%= @call_request.waitlist? ? "Get on the list." : "Have someone call you." %>
     </h1>
     <p class="text-[15px] text-ink-soft">
-      <% if @call_request.topic == "compliance_officer" %>
-        Twenty minutes to walk through your pharmacy&rsquo;s compliance obligations and whether
-        the retainer is a fit. No pitch deck.
-      <% elsif @call_request.topic == "compliance_officer_waitlist" %>
-        Every retainer slot is taken right now &mdash; five active clients is what one person can
-        properly serve. Leave your info and you&rsquo;re first up when a spot opens.
+      <% if @call_request.topic.start_with?("compliance_officer") %>
+        We don&rsquo;t offer this yet. If your pharmacy would use a compliance professional for
+        procedures, record reviews or inspections, tell us &mdash; it helps us decide.
       <% elsif @call_request.topic == "signature_log_waitlist" %>
         We&rsquo;re deciding whether to build audit-ready signature logs: one signed, dated record per
         delivered prescription, matched to the Rx number and ready to export when a PBM or Medicare
@@ -32,7 +29,7 @@
         We&rsquo;ll go through your readiness results and the fastest way to close the gaps that matter.
       <% elsif @call_request.topic == "enterprise" %>
         Tell us about your locations and volume &mdash; we&rsquo;ll scope an Enterprise plan,
-        walk through SSO and onboarding, and put pricing in writing.
+        walk through onboarding, and put pricing in writing.
       <% elsif @call_request.topic == "independent_pharmacy" %>
         Fifteen minutes with the founder on what DSCSA means for a pharmacy your size and how
         your deliveries would be recorded &mdash; whether or not you sign up.

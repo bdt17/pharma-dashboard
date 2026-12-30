@@ -61,13 +61,12 @@ module SubscriptionPlan
     monthly_cents: 59_900,
     packet_allowance: nil,
     contact_sales: false,
-    tagline: "For a pharmacy that wants the deadline handled, not managed.",
+    tagline: "For a pharmacy that delivers too often to count packets.",
     features: [
       "Everything in Pro",
       "Unlimited Compliance Packets",
       "Webhooks to your own systems",
-      "A quarterly compliance review call",
-      "20% off the fractional compliance officer retainer"
+      "A quarterly call to review your records with you"
     ]
   )
 
@@ -77,12 +76,10 @@ module SubscriptionPlan
     monthly_cents: 149_900,
     packet_allowance: nil,
     contact_sales: true,
-    tagline: "For a multi-location or specialty pharmacy that needs the deadline owned end to end.",
+    tagline: "For a multi-location or specialty pharmacy with more to set up.",
     features: [
       "Everything in Compliance",
-      "A named compliance officer on retainer, included",
-      "Priority audit support",
-      "Custom SOP authoring for your operation",
+
       "A dedicated account contact",
       "Onboarding and data migration handled for you"
     ]

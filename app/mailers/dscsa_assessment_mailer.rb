@@ -37,7 +37,7 @@ class DscsaAssessmentMailer < ApplicationMailer
 
   # The gap to lead with in the day-3 email: prefer one the platform
   # helps with (a trial converts directly) over one that needs a
-  # written process or the compliance-officer retainer. Falls back to
+  # written process. Falls back to
   # whatever gap is first if every gap is one the platform helps with or none are.
   def priority_gap(assessment)
     gaps = assessment.gaps

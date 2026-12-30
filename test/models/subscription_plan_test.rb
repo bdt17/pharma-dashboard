@@ -35,10 +35,8 @@ class SubscriptionPlanTest < ActiveSupport::TestCase
   # Regression test: the Enterprise feature list used to list "Single
   # sign-on (SAML)" as included, with no SSO code anywhere in the app --
   # a marketed-but-not-built claim on the actual pricing page. Removed
-  # rather than built, since nothing self-serve backs it; SSO stays
-  # something discussed on the Enterprise sales call (see billing/index
-  # and call_requests/new's own copy), not a bullet implying it's ready
-  # today. This just guards against the bullet quietly coming back.
+  # rather than built, and no longer mentioned in the Enterprise copy on
+  # Billing or the call request page either. This just guards against the bullet quietly coming back.
   test "the enterprise feature list does not claim SSO/SAML is included" do
     SubscriptionPlan::ALL.each do |plan|
       assert_not plan.features.any? { |f| f.match?(/single sign-on|\bSSO\b|\bSAML\b/i) },

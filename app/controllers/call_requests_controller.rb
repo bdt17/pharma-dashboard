@@ -1,5 +1,5 @@
 # Public "have someone call me" form used from the marketing pages -- the
-# compliance-officer retainer, the DSCSA readiness result page, and a
+# compliance-officer interest page, the DSCSA readiness result page, and a
 # general entry point. No account required. POST /request-a-call is
 # throttled in config/initializers/rack_attack.rb.
 class CallRequestsController < ApplicationController

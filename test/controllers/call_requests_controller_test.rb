@@ -45,7 +45,7 @@ class CallRequestsControllerTest < ActionDispatch::IntegrationTest
     get request_a_call_url(topic: "compliance_officer_waitlist")
     assert_response :success
     assert_select "h1", text: "Get on the list."
-    assert_match "Every retainer slot is taken", response.body
+    assert_match "offer this yet", response.body
     assert_select "button[type=submit]", text: "Join the waitlist"
   end
 

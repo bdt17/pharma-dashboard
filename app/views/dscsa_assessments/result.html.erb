@@ -67,7 +67,7 @@
               <% if DscsaAssessment.helped_by_platform?(q) %>
                 <%= DscsaAssessment.platform_help_for(q) %>
               <% else %>
-                Your fractional compliance officer owns this: written, maintained, and monitored.
+                This is process and paperwork, not software. Your first step: <%= DscsaAssessment.next_step_for(q) %>
               <% end %>
             </p>
           </div>
@@ -99,12 +99,11 @@
         <%= link_to "Start free trial", new_user_registration_path, class: "btn btn-primary btn-sm self-start" %>
       </div>
       <div class="card p-6 flex flex-col gap-3">
-        <h3 class="font-sans text-[15px] font-semibold">Have someone own it</h3>
+        <h3 class="font-sans text-[15px] font-semibold">Work through the rest</h3>
         <p class="text-[13.5px] text-ink-soft">
-          A fractional compliance officer authors your SOPs, checks your trading partners, and
-          runs the exception process. Book a call to walk through your results.
+          Your action plan lists every gap with a first step and a place to assign an owner. Print it and work through it with your team.
         </p>
-        <%= link_to "How the retainer works", compliance_officer_path, class: "btn btn-secondary btn-sm self-start" %>
+        <%= link_to "Download the action plan (PDF)", dscsa_assessment_report_path(@assessment), class: "btn btn-secondary btn-sm self-start", data: { turbo: false } %>
       </div>
     </div>
 

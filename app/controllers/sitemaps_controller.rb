@@ -3,7 +3,7 @@
 # from routes so a renamed page can't leave a dead URL here. Replaces an
 # empty public/sitemaps.xml that listed nothing.
 class SitemapsController < ApplicationController
-  PAGES = %i[root_url pricing_url dscsa_2026_url independent_pharmacy_url compliance_officer_url security_url
+  PAGES = %i[root_url pricing_url dscsa_2026_url independent_pharmacy_url security_url
              about_url dscsa_assessment_url blog_dscsa_exemption_2026_url guides_url].freeze
 
   def show

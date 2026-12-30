@@ -14,7 +14,7 @@ namespace :smoke do
     { method: :get,  path: "/health",            status: 200, includes: "ok" },
     { method: :get,  path: "/pricing",           status: 200, includes: [ "Starter", "Pro", "Compliance" ] },
     { method: :get,  path: "/security",          status: 200, includes: "survive an audit" },
-    { method: :get,  path: "/compliance-officer", status: 200, includes: "Fractional Compliance Officer" },
+    { method: :get,  path: "/compliance-officer", status: 200, includes: "offer this yet" },
     { method: :get,  path: "/dscsa-assessment",  status: 200, includes: "readiness" },
     { method: :get,  path: "/request-a-call",    status: 200, includes: "call" },
     { method: :get,  path: "/terms",             status: 200, includes: "Terms of Service" },

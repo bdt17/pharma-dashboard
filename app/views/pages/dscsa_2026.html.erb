@@ -1,6 +1,6 @@
 <% content_for :full_bleed, "1" %>
 <% content_for :title, DscsaDeadline.passed? ? "Small Pharmacy DSCSA Exemption Has Ended — Pharma Transport" : "Small Pharmacy DSCSA Exemption Extended to #{DscsaDeadline::DATE.year} — Pharma Transport" %>
-<% content_for :meta_description, DscsaDeadline.passed? ? "The DSCSA small-dispenser exemption ended #{DscsaDeadline.label}. Free 2-minute readiness check, plus the platform and retainer that close the gaps." : "The FDA extended the DSCSA small-dispenser exemption to #{DscsaDeadline.label}. Some requirements apply now. Free 2-minute readiness check, plus the platform and retainer that close the gaps." %>
+<% content_for :meta_description, DscsaDeadline.passed? ? "The DSCSA small-dispenser exemption ended #{DscsaDeadline.label}. Free 2-minute readiness check, with a first step for every gap." : "The FDA extended the DSCSA small-dispenser exemption to #{DscsaDeadline.label}. Some requirements apply now. Free 2-minute readiness check, with a first step for every gap." %>
 
 <%
   assessment_link = dscsa_assessment_path
@@ -66,7 +66,7 @@
   <div class="mx-auto max-w-6xl px-6 py-[76px]">
     <div class="flex flex-col gap-3 max-w-[52ch] mb-10">
       <span class="eyebrow">Two ways to close the gap</span>
-      <h2 class="text-[26px] sm:text-[28px]">Software for what&rsquo;s software. A person for what isn&rsquo;t.</h2>
+      <h2 class="text-[26px] sm:text-[28px]">Software for the records. A plan for the rest.</h2>
     </div>
     <div class="grid gap-6 lg:grid-cols-2">
       <div class="card p-7 flex flex-col gap-4">
@@ -82,15 +82,15 @@
         <a class="btn btn-secondary w-fit" href="<%= pricing_path %>">See pricing</a>
       </div>
       <div class="card p-7 flex flex-col gap-4">
-        <span class="badge w-fit" style="color:#b45309;border-color:#ecd3ac;background-color:#fbf1e4;">The retainer</span>
+        <span class="badge w-fit" style="color:#b45309;border-color:#ecd3ac;background-color:#fbf1e4;">Your action plan</span>
         <h3 class="font-sans text-[17px] font-semibold">SOPs, verification process, trading-partner checks</h3>
         <p class="text-[14px] text-ink-soft">
           The gaps that are process and paperwork, not software &mdash; written procedures,
           product verification workflow, confirming your trading partners are authorized &mdash;
-          go to a named fractional compliance officer who owns the answer instead of it landing
-          on you.
+          stay with your team. The free readiness check gives you a first step for each one and a
+          printable plan.
         </p>
-        <a class="btn btn-secondary w-fit" href="<%= compliance_officer_path %>">See the retainer</a>
+        <a class="btn btn-secondary w-fit" href="<%= dscsa_assessment_path %>">Take the readiness check</a>
       </div>
     </div>
   </div>
@@ -134,7 +134,7 @@
       ["How do I know if the exemption even applies to us?",
        "It applies if, as of #{DscsaDeadline.qualifying_label}, your pharmacy&rsquo;s owner employs 25 or fewer full-time licensed pharmacists and technicians across all locations. The readiness check asks this first &mdash; if it doesn&rsquo;t apply, the full requirements are already in force for you today, not pending."],
       ["Is this just a sales pitch disguised as a quiz?",
-       "The check scores all 8 requirement areas and shows every gap in plain English whether or not you ever talk to us. Where the platform or the retainer closes a specific gap, it says so &mdash; and where neither does, it says that too."],
+       "The check scores all 8 requirement areas and shows every gap in plain English whether or not you ever talk to us. Where the platform helps with a gap, it says how far &mdash; and where it doesn&rsquo;t, it says that too."],
       ["We&rsquo;re not sure if we need software or a person.",
        "Most pharmacies need some of both. Custody and delivery records are software problems; SOPs and verification process are usually not. The check&rsquo;s result page breaks down which is which for your specific answers."],
       ["The deadline moved. Why start now?",
