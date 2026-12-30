@@ -87,7 +87,7 @@
             <tr class="border-t border-line-soft first:border-t-0">
               <td class="px-4 py-2.5"><%= invitation.email %></td>
               <td class="px-4 py-2.5"><%= invitation.role.capitalize %></td>
-              <td class="px-4 py-2.5 text-ink-faint">Expires <%= invitation.expires_at.to_date.strftime("%b %-d") %></td>
+              <td class="px-4 py-2.5 text-ink-faint">Expires <%= local_time(invitation.expires_at, "%b %-d") %></td>
               <td class="px-4 py-2.5 text-right">
                 <% if current_user.admin? %>
                   <div class="flex items-center justify-end gap-3">

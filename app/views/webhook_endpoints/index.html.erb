@@ -44,7 +44,7 @@
                   <span class="badge">Inactive</span>
                 <% end %>
                 <% if endpoint.last_success_at %>
-                  <span class="text-ink-faint">· last delivered <%= endpoint.last_success_at.strftime("%Y-%m-%d %H:%M") %></span>
+                  <span class="text-ink-faint">· last delivered <%= local_time(endpoint.last_success_at) %></span>
                 <% end %>
                 <% if endpoint.last_error.present? %>
                   <span class="text-[#b42318]">· <%= endpoint.last_error %></span>

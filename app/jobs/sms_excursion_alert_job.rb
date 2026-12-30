@@ -30,7 +30,7 @@ class SmsExcursionAlertJob < ApplicationJob
       "Pharma Transport alert:",
       "#{batch.lot_number} is #{direction} 2-8°C",
       "(#{event.trigger_temp.round(1)}°C#{" on #{vehicle}" if vehicle}).",
-      "Started #{event.started_at.strftime("%H:%M %Z")}."
+      "Started #{batch.organization.local_time(event.started_at, "%H:%M %Z")}."
     ].join(" ")
   end
 end

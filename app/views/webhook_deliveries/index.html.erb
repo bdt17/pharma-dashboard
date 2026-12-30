@@ -38,7 +38,7 @@
                 <% end %>
               </div>
               <div class="text-[12px] text-ink-faint">
-                <%= delivery.created_at.strftime("%Y-%m-%d %H:%M:%S") %>
+                <%= local_time(delivery.created_at, "%Y-%m-%d %H:%M:%S %Z") %>
                 · <%= pluralize(delivery.attempts, "attempt") %>
                 <% if delivery.response_status %>· HTTP <%= delivery.response_status %><% end %>
                 <% if delivery.duration_ms %>· <%= delivery.duration_ms %> ms<% end %>

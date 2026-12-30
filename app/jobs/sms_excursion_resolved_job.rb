@@ -31,7 +31,7 @@ class SmsExcursionResolvedJob < ApplicationJob
     [
       "Pharma Transport: all clear.",
       "#{batch.lot_number} is back in range 2-8°C#{" on #{vehicle}" if vehicle}.",
-      "Resolved #{event.ended_at&.strftime("%H:%M %Z")}."
+      "Resolved #{batch.organization.local_time(event.ended_at, "%H:%M %Z")}."
     ].join(" ")
   end
 end

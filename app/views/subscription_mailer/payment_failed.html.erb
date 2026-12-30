@@ -20,7 +20,7 @@
     <% if @period_end %>
       <tr>
         <td style="padding:2px 16px 2px 0; color:#666;">Billing period ends</td>
-        <td><%= @period_end.strftime("%B %-d, %Y") %></td>
+        <td><%= @organization.local_time(@period_end, "%B %-d, %Y") %></td>
       </tr>
     <% end %>
   </table>

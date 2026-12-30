@@ -11,7 +11,7 @@
 
   <dl class="card p-4 md:p-6 grid grid-cols-3 gap-x-3 gap-y-3 text-[14px]">
     <dt class="text-ink-faint">Time</dt>
-    <dd class="col-span-2 mono"><%= @custody_log.timestamp.strftime("%Y-%m-%d %H:%M") %></dd>
+    <dd class="col-span-2 mono"><%= local_time(@custody_log.timestamp) %></dd>
 
     <dt class="text-ink-faint">Action</dt>
     <dd class="col-span-2"><span class="badge badge-accent"><%= @custody_log.action_type %></span></dd>
@@ -53,7 +53,7 @@
       <dd class="col-span-2">
         <%= @custody_log.signature_data["signer_name"] %>
         <% if @custody_log.signature_data["signed_at"].present? %>
-          <span class="text-ink-faint">· <%= Time.zone.parse(@custody_log.signature_data["signed_at"]).strftime("%Y-%m-%d %H:%M") %></span>
+          <span class="text-ink-faint">· <%= local_time(Time.zone.parse(@custody_log.signature_data["signed_at"])) %></span>
         <% end %>
       </dd>
     <% end %>

@@ -7,7 +7,7 @@
   <% if @batch.name.present? %><tr><td><strong>Product</strong></td><td><%= @batch.name %></td></tr><% end %>
   <tr><td><strong>Peak reading</strong></td><td><%= @event.peak_temp.round(1) %>&deg;C</td></tr>
   <tr><td><strong>Out of range</strong></td><td><%= distance_of_time_in_words(@event.started_at, @event.ended_at) %> (<%= @event.readings_count %> readings)</td></tr>
-  <tr><td><strong>Window</strong></td><td><%= @event.started_at.strftime("%Y-%m-%d %H:%M") %> &ndash; <%= @event.ended_at.strftime("%H:%M %Z") %></td></tr>
+  <tr><td><strong>Window</strong></td><td><%= @batch.organization.local_time(@event.started_at, "%Y-%m-%d %H:%M") %> &ndash; <%= @batch.organization.local_time(@event.ended_at, "%H:%M %Z") %></td></tr>
 </table>
 
 <p style="font-size:14px;">
