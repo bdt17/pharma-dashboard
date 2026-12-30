@@ -30,7 +30,7 @@ class MarketingTest < ApplicationSystemTestCase
     assert_text "$129"
     assert_text "$299"
     assert_text "$599"
-    assert_selector ".badge", text: "Most popular"
+    assert_selector ".badge", text: "Recommended"
 
     assert_text "Enterprise"
     assert_link "Talk to us", href: request_a_call_path(topic: "enterprise")

@@ -13,7 +13,7 @@ class IntegrityClaimsTest < ActionDispatch::IntegrationTest
   OVERCLAIM = /hash-chained|tamper-evident|tamper-proof|breaks\s+the\s+chain|undetected\s+alteration|
     live\s+(fleet\s+)?gps|fleet\s+gps|never\s+got\s+warm|temperature-verified|inspector\s+will\s+accept|patient(.|&rsquo;)s\s+door|
     whole\s+product|proof\s+of\s+every\s+handoff|every\s+action|dscsa\s+verification\s+badge|nothing\s+is\s+shared|
-    recordkeeping\s+gaps\s+directly|closes\s+this\s+directly/xi
+    recordkeeping\s+gaps\s+directly|closes\s+this\s+directly|most\s+popular/xi
 
   test "public pages don't claim more than the app does" do
     [ root_path, pricing_path, security_path, independent_pharmacy_path, dscsa_2026_path, about_path,
