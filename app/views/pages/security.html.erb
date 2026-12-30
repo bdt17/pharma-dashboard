@@ -1,6 +1,6 @@
 <% content_for :full_bleed, "1" %>
 <% content_for :title, "Security & compliance — Pharma Transport" %>
-<% content_for :meta_description, "How Pharma Transport protects the integrity of the chain-of-custody record: hash-chained custody events, mandatory two-factor, static analysis and dependency auditing, and alignment with 21 CFR Part 11 and DSCSA." %>
+<% content_for :meta_description, "How Pharma Transport protects the integrity of the chain-of-custody record: append-only custody entries, fingerprinted Compliance Packets, mandatory two-factor, static analysis and dependency auditing, and alignment with 21 CFR Part 11 and DSCSA." %>
 
 <section class="bg-brand-900 text-[#eaf0f4]">
   <div class="mx-auto max-w-6xl px-6 py-[76px]">
@@ -21,16 +21,16 @@
   <div class="grid gap-14 md:grid-cols-2 items-center">
     <div class="flex flex-col gap-4">
       <span class="eyebrow">Integrity model</span>
-      <h2 class="text-[28px]">Every custody event is hash-chained to the one before it.</h2>
-      <p class="text-[15px] text-ink-soft">Each event record stores a cryptographic hash of its own contents plus the hash of the previous event for that batch. Changing a past event &mdash; a time, a location, a signature &mdash; changes its hash, which breaks every link after it. The tampering is detectable; it is not a silent edit.</p>
-      <p class="text-[15px] text-ink-soft">Alongside the chain, a separate append-only audit trail records who did what and when, across the whole organization.</p>
+      <h2 class="text-[28px]">Custody events are added, not edited.</h2>
+      <p class="text-[15px] text-ink-soft">The app has no way to edit or delete a recorded handoff. A correction is a new entry, and the original stays. An audit trail records who did what and when, across the whole organization.</p>
+      <p class="text-[15px] text-ink-soft">Each Compliance Packet is issued with a SHA-256 fingerprint of the exact PDF, and each new version also records the fingerprint of the one before it. If a copy of a packet has been changed, its fingerprint no longer matches ours.</p>
     </div>
     <div class="card p-6 bg-[#fbfcfd]">
       <div class="flex flex-col">
         <% [
-          ["1", "Pickup — Mesa DC", "hash 9f3c…  prev —"],
-          ["2", "Transfer — Phoenix hub", "hash 41ab…  prev 9f3c…"],
-          ["3", "Delivery — Tucson, AZ  ✓ signed", "hash c7d0…  prev 41ab…"],
+          ["1", "Compliance Packet, version 1", "fingerprint 9f3c…  previous —"],
+          ["2", "Version 2, after a correction", "fingerprint 41ab…  previous 9f3c…"],
+          ["3", "Version 3", "fingerprint c7d0…  previous 41ab…"],
         ].each_with_index do |(n, label, hashes), i| %>
           <% if i > 0 %><div class="w-px h-3.5 bg-line ml-4"></div><% end %>
           <div class="flex gap-3.5 items-center py-3.5">
@@ -69,7 +69,7 @@
       ["Access control & audit", [
         "Policy-based authorization on every action, with per-organization data scoping",
         "Append-only audit trail of user events, visible on the Compliance screen",
-        "Custody records hash-chained rather than editable",
+        "Custody events can be added in the app, not edited or deleted",
       ]],
       ["Billing & data handling", [
         "Payments handled by Stripe; card details never touch our servers",
@@ -97,7 +97,7 @@
     <div class="flex flex-col gap-3">
       <span class="eyebrow">Regulatory alignment</span>
       <h3 class="text-[20px]">21 CFR Part 11</h3>
-      <p class="text-[14px] text-ink-soft">The custody log and generated packets are designed around Part 11&rsquo;s expectations for electronic records: attributable, time-stamped, and protected against undetected alteration, with an independent audit trail.</p>
+      <p class="text-[14px] text-ink-soft">The custody log and generated packets are designed around Part 11&rsquo;s expectations for electronic records: attributable and time-stamped, with corrections added rather than written over, and a separate audit trail.</p>
     </div>
     <div class="flex flex-col gap-3">
       <h3 class="text-[20px]">DSCSA</h3>

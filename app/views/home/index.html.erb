@@ -1,6 +1,6 @@
 <% content_for :full_bleed, "1" %>
 <% content_for :title, "Pharma Transport — chain-of-custody for pharmaceutical transport" %>
-<% content_for :meta_description, "Fleet GPS tracking, tamper-evident chain-of-custody logging, and inspection-ready compliance PDFs for pharmaceutical transport." %>
+<% content_for :meta_description, "Fleet GPS tracking, signed chain-of-custody records, and inspection-ready compliance PDFs for pharmaceutical transport." %>
 
 <%# Hero %>
 <section class="border-b border-line bg-gradient-to-b from-[#fbfcfd] to-[#f3f6f8]">
@@ -20,7 +20,7 @@
         <%= link_to "See pricing", pricing_path, class: "btn btn-secondary" %>
       </div>
       <div class="flex flex-wrap items-center gap-x-7 gap-y-2 pt-3 text-[13px] text-ink-faint">
-        <span>Tamper-evident custody records</span>
+        <span>Signed, time-stamped custody records</span>
         <span class="w-1 h-1 rounded-full bg-line"></span>
         <span>Signed proof of every handoff</span>
         <span class="w-1 h-1 rounded-full bg-line"></span>
@@ -103,8 +103,8 @@
       ["Live fleet GPS tracking",
        "Real-time vehicle positions, scoped to your organization. Every driver ping is a timestamped data point, not a dot on a demo map.",
        '<path d="M12 21s-6.5-5.6-6.5-10A6.5 6.5 0 0 1 18.5 11c0 4.4-6.5 10-6.5 10Z"/><circle cx="12" cy="11" r="2.3"/>'],
-      ["Tamper-evident custody log",
-       "Every handoff — pickup, transfer, delivery — is written as a hash-chained record. A later edit breaks the chain, so tampering is detectable rather than silent.",
+      ["Signed, time-stamped custody log",
+       "Every handoff — pickup, transfer, delivery — is recorded with who, when, where and the temperature. There is no edit button: a correction is added as a new entry, and the original stays.",
        '<path d="M9 15l6-6"/><path d="M11 7l1-1a4 4 0 0 1 5.7 5.7l-1 1"/><path d="M13 17l-1 1A4 4 0 0 1 6.3 12.3l1-1"/>'],
       ["Inspection-ready Compliance Packets",
        "One PDF per batch covering chain-of-custody and temperature monitoring, generated from the underlying data, ready to hand to an inspector or auditor.",
@@ -141,7 +141,7 @@
     </div>
     <div class="p-7 flex flex-col gap-2">
       <h3 class="font-sans text-[15px] font-semibold">Compliance-first design</h3>
-      <p class="text-[14px] text-ink-soft">Custody records are hash-chained rather than freely editable &mdash; designed around what an audit trail actually has to prove.</p>
+      <p class="text-[14px] text-ink-soft">Custody records are added to, never edited in the app &mdash; designed around what an audit trail actually has to prove.</p>
     </div>
   </div>
   <p class="mt-6 text-sm">
