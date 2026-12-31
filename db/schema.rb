@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_06_205549) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_230000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -37,6 +37,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_06_205549) do
     t.index ["event"], name: "index_audit_logs_on_event"
     t.index ["ip_address"], name: "index_audit_logs_on_ip_address"
     t.index ["user_id"], name: "index_audit_logs_on_user_id"
+  end
+
+  create_table "backup_runs", force: :cascade do |t|
+    t.string "key"
+    t.bigint "bytes"
+    t.integer "rows"
+    t.datetime "finished_at"
+    t.text "error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_backup_runs_on_created_at"
   end
 
   create_table "batches", force: :cascade do |t|

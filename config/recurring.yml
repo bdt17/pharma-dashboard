@@ -47,3 +47,9 @@ production:
   heartbeat:
     class: HeartbeatJob
     schedule: every 5 minutes
+
+  # Locked copy of the database to Cloudflare R2. Does nothing until the
+  # R2_* settings and BACKUP_KEY are set. Phoenix time -- no DST.
+  nightly_backup:
+    class: NightlyBackupJob
+    schedule: every day at 2am America/Phoenix

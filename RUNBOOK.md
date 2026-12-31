@@ -33,6 +33,37 @@ dashboard). On their next sign-in:
 The logic lives in `app/services/two_factor_reset.rb`; the tasks are in
 `lib/tasks/two_factor.rake`.
 
+## Nightly backups outside Render
+
+Every night at 2am Arizona time (or **Back up now** on `/ops`) the app sends a
+locked copy of the whole database to a private Cloudflare R2 bucket, downloads
+it again and checks it opens. Kept 30 days. Signatures and packet PDFs are in
+the database, so they're included. A failure is emailed to `LEADS_EMAIL`.
+
+Off until these are set on the web service in Render:
+
+| Name | Value |
+|---|---|
+| `R2_BUCKET` | A private bucket used only for this, e.g. `pharma-backups` |
+| `R2_ENDPOINT` | `https://….r2.cloudflarestorage.com`, nothing after it |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | An R2 token with Object Read & Write on that bucket only |
+| `BACKUP_KEY` | 32+ random characters: `openssl rand -hex 24` |
+
+**Keep a copy of `BACKUP_KEY` outside Render.** Nothing opens the backups
+without it, and it is all you need: two-factor secrets survive a move to a
+server with different `AR_ENCRYPTION_*` keys. After changing it, keep the old
+one for 30 days, for older backups.
+
+**Restore** into a new, empty, migrated database, from a shell with the
+settings above and `DATABASE_URL` pointing at it:
+
+    bin/rails backup:list
+    bin/rails backup:restore                                # the newest
+    bin/rails "backup:restore[backups/NAME.ptbackup]"       # or a particular one
+
+It refuses to touch a database that already has data unless you add `FORCE=1`
+and type YES. Compare the result with `bin/rails ops:row_counts`.
+
 ## Backup restore drill (quarterly, and before any risky migration)
 
 A backup you have never restored is a hope, not a backup. This drill proves

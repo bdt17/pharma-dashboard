@@ -50,6 +50,9 @@ gem "solid_queue", "~> 1.4"
 # PostgreSQL adapter — used in every environment (development, test, production).
 gem "pg", "~> 1.7"
 
+# Nightly backups to Cloudflare R2, which speaks S3 (see BackupStore).
+gem "aws-sdk-s3", "~> 1.208", require: false
+
 # CSV export (Batch.to_csv, AuditLog.to_csv). Ruby's own stdlib until 3.4,
 # which drops it from the default gems -- pinned explicitly now so nothing
 # breaks silently on a future Ruby upgrade, still pinned at 3.3.5 here.
