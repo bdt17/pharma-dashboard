@@ -11,6 +11,7 @@ class OpsController < ApplicationController
 
   def index
     @groups = Ops::Diagnostics.call
+    @backups_ready = BackupStore.configured?
     @call_requests = CallRequest.unhandled.order(created_at: :desc)
     @assessments = DscsaAssessment.where.not(email: [ nil, "" ]).order(created_at: :desc).limit(20)
     @organizations = Organization.includes(:users, :subscriptions).order(created_at: :desc)
@@ -79,6 +80,18 @@ class OpsController < ApplicationController
   def check_postmark
     result = Ops::PostmarkCheck.call
     redirect_to ops_path, (result.ok ? :notice : :alert) => result.message
+  end
+
+  # The job does the work; the result shows under Backups on /ops.
+  def back_up_now
+    if (problem = BackupStore.setup_problems.first)
+      redirect_to ops_path, alert: "Backups aren't set up yet: #{problem}."
+    elsif BackupRun.in_progress.exists?
+      redirect_to ops_path, notice: "A backup is already running."
+    else
+      NightlyBackupJob.perform_later
+      redirect_to ops_path, notice: "Backup started. Refresh this page in a minute to see the result."
+    end
   end
 
   private

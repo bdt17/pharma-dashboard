@@ -11,7 +11,7 @@ module Ops
     end
 
     def groups
-      [ email_group, billing_group, sms_group, webhooks_group, encryption_group, jobs_group, app_group, activity_group ]
+      [ email_group, billing_group, sms_group, webhooks_group, encryption_group, backups_group, jobs_group, app_group, activity_group ]
     end
 
     private
@@ -165,6 +165,26 @@ module Ops
         Check.new(label: "support_unencrypted_data",
                   status: unencrypted_ok ? :warn : :ok,
                   detail: unencrypted_ok ? "on -- legacy plaintext still readable" : "off")
+      ])
+    end
+
+    def backups_group
+      problems = BackupStore.setup_problems
+      last = BackupRun.order(:created_at).last
+      good = BackupRun.succeeded.order(:finished_at).last
+      latest = if last.nil? then [ :ok, "none yet -- runs every night at 2am Arizona time" ]
+      elsif last.error then [ :error, "failed: #{last.error.truncate(200)}" ]
+      elsif last.stalled? then [ :error, "didn't finish" ]
+      elsif last.finished_at.nil? then [ :ok, "running now" ]
+      else [ :ok, "worked: opened and checked" ]
+      end
+
+      Group.new(name: "Backups outside Render", checks: [
+        Check.new(label: "Setup", status: problems.empty? ? :ok : :warn,
+                  detail: problems.empty? ? "on -- nightly to Cloudflare R2, kept #{BackupStore::KEEP.in_days.to_i} days" : "off -- #{problems.to_sentence}"),
+        *(Check.new(label: "Latest try", status: latest[0], detail: latest[1]) if problems.empty? || last),
+        *(Check.new(label: "Last good backup", status: good.finished_at > BackupStore::LATE_AFTER.ago ? :ok : :error,
+                    detail: "#{good.finished_at.iso8601} -- #{good.rows} rows, #{ActiveSupport::NumberHelper.number_to_human_size(good.bytes)}") if good)
       ])
     end
 

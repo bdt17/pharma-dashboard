@@ -68,6 +68,7 @@ Rails.application.routes.draw do
   get  "/ops/outreach", to: "ops#outreach", as: :ops_outreach
   post "/ops/test-email", to: "ops#test_email", as: :ops_test_email
   post "/ops/check-postmark", to: "ops#check_postmark", as: :ops_check_postmark
+  post "/ops/backup", to: "ops#back_up_now", as: :ops_backup
   post "/ops/call-requests/:id/handle", to: "ops#handle_call_request", as: :ops_handle_call_request
   post "/ops/organizations/:id/internal", to: "ops#set_internal", as: :ops_set_internal
   post "/ops/organizations/:id/free-setup-done", to: "ops#complete_free_setup", as: :ops_complete_free_setup
