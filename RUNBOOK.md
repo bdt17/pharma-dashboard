@@ -70,36 +70,46 @@ A backup you have never restored is a hope, not a backup. This drill proves
 production data can be recovered, and how long it takes. It never touches the
 live database: the restore goes to a **new** database that is deleted afterwards.
 
-0. **Check the plan.** Render dashboard → the production Postgres database. On
-   Render's free Postgres plan there are no backups and the database itself
-   expires. If production is on it, upgrade first; nothing below is possible
-   without a paid plan.
-1. **Fingerprint production.** Render → the web service → **Shell**:
+It uses the nightly backups above, not Render's own recovery, which stopped
+working on December 30, 2026.
+
+0. **Check backups are on.** `/ops` shows Backups with a recent good one. If
+   not, set them up first (see above); there is nothing to restore without them.
+   Also check production isn't on Render's free Postgres plan: those databases
+   expire. If it is, upgrade.
+1. **Back up and fingerprint production.** Press **Back up now** on `/ops`, wait
+   for it to succeed, then straight away: Render → the web service → **Shell**:
 
        bin/rails ops:row_counts
+       bin/rails backup:list
 
-   Copy the output (one line per table: name, row count, newest `updated_at`)
-   into a local file, e.g. `prod-YYYYMMDD.txt`. Note the time.
-2. **Restore to a new database.** Render → the database → **Recovery**
-   (point-in-time recovery) → pick a time a few minutes before step 1 → restore
-   into a **new** database named `pharma-restore-drill-YYYYMMDD`. If the screen
-   differs, follow Render's "Postgres backups and recovery" docs. Note when the
-   restore starts and finishes.
-3. **Fingerprint the copy.** Copy the new database's *internal* connection URL,
-   then in the web service's Shell run, for this one command only:
+   Copy the row counts (one line per table: name, row count, newest
+   `updated_at`) into a local file, e.g. `prod-YYYYMMDD.txt`. Note the name of
+   the newest backup.
+2. **Make an empty database.** Render → New → Postgres, same region as the web
+   service, named `pharma-restore-drill-YYYYMMDD`. Copy its *internal* connection
+   URL.
+3. **Restore into it.** In the web service's Shell, which already has the R2
+   settings and `BACKUP_KEY`. Put the copy's URL on each line, for that one
+   command only:
 
-       DATABASE_URL='<restored copy internal URL>' bin/rails ops:row_counts
+       DATABASE_URL='<drill database URL>' bin/rails db:migrate
+       DATABASE_URL='<drill database URL>' bin/rails "backup:restore[backups/NAME.ptbackup]"
+       DATABASE_URL='<drill database URL>' bin/rails ops:row_counts
 
-   Save it as `restore-YYYYMMDD.txt`. Never set the service's `DATABASE_URL`
+   Save the last output as `restore-YYYYMMDD.txt`, and note how long the restore
+   took. Never add `FORCE=1` in a drill: if the restore says the database already
+   has data, the URL is wrong, so stop. Never set the service's `DATABASE_URL`
    environment variable to the copy.
 4. **Compare.** `diff prod-YYYYMMDD.txt restore-YYYYMMDD.txt`. Every table should
-   match, except rows created or updated between the restore point and step 1
-   (their newest `updated_at` shows it). Missing tables or much lower counts
-   mean the restore failed: stop and contact Render support.
-5. **Delete the copy** (Render → that database → Settings → Delete) so it isn't
-   billed.
-6. **Log it** below: date, restore point, how long the restore took, result.
+   match, except `backup_runs` (never restored, so empty) and rows created or
+   updated between the backup and step 1 (their newest `updated_at` shows it).
+   Missing tables or much lower counts mean the backup isn't complete: keep the
+   copy and find out why before relying on it.
+5. **Delete the copy** (Render → `pharma-restore-drill-YYYYMMDD` → Settings →
+   Delete; check the name first) so it isn't billed.
+6. **Log it** below: date, backup used, how long the restore took, result.
 
-| Date | Restore point | Restore took | Result | By |
+| Date | Backup used | Restore took | Result | By |
 |---|---|---|---|---|
 | _not yet run_ | | | | |
