@@ -37,6 +37,29 @@ class LegalControllerTest < ActionDispatch::IntegrationTest
     assert_match "for #{UtmTracking::ATTRIBUTION_WINDOW.in_days.to_i} days which link", response.body
   end
 
+  test "privacy page only denies advertising cookies while Google Ads is off" do
+    original = ENV["GOOGLE_ADS_CONVERSION_ID"]
+    denial = /We don't use advertising/
+
+    ENV.delete("GOOGLE_ADS_CONVERSION_ID")
+    get privacy_url
+    assert_no_match "googletagmanager.com/gtag", response.body
+    assert_match denial, response.body
+
+    ENV["GOOGLE_ADS_CONVERSION_ID"] = "AW-123456789"
+    get privacy_url
+    assert_match "googletagmanager.com/gtag", response.body
+    assert_no_match denial, response.body
+    assert_match "We also use Google Ads", response.body
+  ensure
+    ENV["GOOGLE_ADS_CONVERSION_ID"] = original
+  end
+
+  test "terms page doesn't say customers upload documents" do
+    get terms_url
+    assert_no_match(/uploaded signatures|signatures and\s+documents/, response.body)
+  end
+
   test "footer links to both pages" do
     get root_url
     assert_select "a[href=?]", terms_path

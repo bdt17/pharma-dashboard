@@ -77,7 +77,14 @@
       <li><strong>"Keep me signed in":</strong> remembers you for up to 2 weeks, only if you choose it.</li>
       <li><strong>Campaign:</strong> remembers for 30 days which link or ad first brought you here. It is set only if that link carried a campaign name.</li>
     </ul>
-    <p>We don't use advertising or third-party tracking cookies.</p>
+    <% if google_ads_conversion_id %>
+      <p>
+        We also use Google Ads to measure which ads lead to sign-ups and requests. Google may set
+        its own cookies for this, and receives your IP address and browser details.
+      </p>
+    <% else %>
+      <p>We don't use advertising or third-party tracking cookies.</p>
+    <% end %>
   </section>
 
   <section>
