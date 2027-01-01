@@ -9,7 +9,8 @@
 class LegalController < ApplicationController
   # When the wording of either page last changed -- update it with the text.
   # Both pages used to print today's date on every visit.
-  UPDATED_ON = Date.new(2026, 8, 24)
+  TERMS_UPDATED_ON = Date.new(2026, 8, 24)
+  PRIVACY_UPDATED_ON = Date.new(2027, 1, 1)
 
   def terms
   end

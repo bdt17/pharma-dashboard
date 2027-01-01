@@ -14,12 +14,27 @@ class LegalControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "both pages give the date the wording changed, not today's" do
-    travel_to LegalController::UPDATED_ON + 1.year do
-      [ terms_url, privacy_url ].each do |url|
+    dates = { terms_url => LegalController::TERMS_UPDATED_ON, privacy_url => LegalController::PRIVACY_UPDATED_ON }
+    travel_to dates.values.max + 1.year do
+      dates.each do |url, date|
         get url
-        assert_match "Last updated: #{LegalController::UPDATED_ON.strftime('%B %-d, %Y')}", response.body
+        assert_match "Last updated: #{date.strftime('%B %-d, %Y')}", response.body
       end
     end
+  end
+
+  test "privacy page names every company that receives data" do
+    get privacy_url
+    %w[Render Cloudflare Stripe Postmark Twilio Sentry Google\ Fonts].each do |name|
+      assert_select "li strong", text: name
+    end
+    assert_no_match(/nobody else/, response.body)
+  end
+
+  test "privacy page gives the real cookie lengths" do
+    get privacy_url
+    assert_match "up to #{Devise.remember_for.in_weeks.to_i} weeks", response.body
+    assert_match "for #{UtmTracking::ATTRIBUTION_WINDOW.in_days.to_i} days which link", response.body
   end
 
   test "footer links to both pages" do
