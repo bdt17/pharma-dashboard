@@ -1,10 +1,44 @@
 PHARMA DASHBOARD — SESSION PROGRESS & HANDOFF
-Last updated: 2026-12-30 (rev 49)
+Last updated: 2026-12-31 (rev 50)
 
 ====================================================================
 STATUS
 ====================================================================
-REV 49 (2026-12-30) -- READ THIS FIRST.
+REV 50 (2026-12-31) -- READ THIS FIRST.
+  - main @ f00acc74 (#303), CI and Smoke green. Open PRs: none.
+  - MERGED 2026-12-30:
+    #297  Terms and Privacy show when their wording last changed; rev 49.
+    #298  Site no longer says custody events are hash-chained or
+          tamper-evident. Only Compliance Packet PDFs are fingerprinted
+          (SHA-256, linked to the version before). Custody events can be
+          added in the app, not edited or deleted. A guard test keeps
+          the claim off public pages, plans and emails.
+    #299  Other claims now match the app: tracking between stops and
+          continuous temperatures need a tracker; text alerts need Pro
+          or higher, webhooks Compliance or higher; no patient-door
+          claims (no HIPAA agreements yet). The guard test covers these.
+          DscsaAssessment.platform_help_for replaces closed_by_platform?.
+    #300  README replaced with an accurate one.
+    #301  Pro plan is labelled "Recommended", not "Most popular".
+    #302  Compliance officer service off sale. /compliance-officer only
+          takes interest, and is unlinked and out of the sitemap. Officer,
+          procedure-writing, audit-support and SSO claims removed from
+          plans. RetainerCapacity removed.
+  - MERGED 2026-12-31:
+    #303  Nightly encrypted database backup to Cloudflare R2, 2am
+          Arizona, downloaded again and checked, kept 30 days. Status and
+          "Back up now" on /ops; restore with backup:restore. Render's
+          own recovery stopped working on Dec 30. Also msgpack 1.8.8 (the
+          daily gem audit had failed on 1.8.7).
+  - OFF UNTIL SWITCHED ON: #303 does nothing until R2_BUCKET,
+    R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and BACKUP_KEY
+    are set in Render (RUNBOOK.md). The R2 connection is untested until
+    then. Keep a copy of BACKUP_KEY outside Render.
+  - THIS PR: the restore drill in RUNBOOK.md uses these backups instead
+    of Render's recovery. Its restore steps were rehearsed on local
+    databases (every table matched); not yet run on production.
+
+REV 49 (2026-12-30).
   - MERGED 2026-12-30:
     #296  Times a person reads (screens, PDFs, emails, texts) are in the
           organization's zone and labelled ("2026-12-30 14:00 MST").
