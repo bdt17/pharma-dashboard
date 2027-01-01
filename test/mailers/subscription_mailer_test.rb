@@ -9,6 +9,8 @@ class SubscriptionMailerTest < ActionMailer::TestCase
   end
 
   test "includes the plan, amount, and billing-period end when known" do
+    # 9:42pm Dec 31 in Arizona: the email shows the pharmacy's date, not UTC's.
+    travel_to Time.utc(2027, 1, 1, 4, 42)
     @subscription.update!(tier: "pro", plan_amount: 249, current_period_end: 10.days.from_now)
     mail = SubscriptionMailer.payment_failed(@subscription)
 
@@ -16,7 +18,7 @@ class SubscriptionMailerTest < ActionMailer::TestCase
       body = part.body.encoded
       assert_match "Pro", body
       assert_match "$249.00", body
-      assert_match 10.days.from_now.strftime("%B %-d, %Y"), body
+      assert_match "January 10, 2027", body
     end
   end
 
