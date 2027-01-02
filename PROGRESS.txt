@@ -1,10 +1,33 @@
 PHARMA DASHBOARD — SESSION PROGRESS & HANDOFF
-Last updated: 2026-12-31 (rev 50)
+Last updated: 2027-01-01 (rev 51)
 
 ====================================================================
 STATUS
 ====================================================================
-REV 50 (2026-12-31) -- READ THIS FIRST.
+REV 51 (2027-01-01) -- READ THIS FIRST.
+  - main @ ef51f1b1 (#306), deployed, CI and Smoke green. 998 tests, 10
+    browser tests. test_infosec passed earlier the same day (2 known
+    warnings: DMARC p=none, HSTS includeSubDomains off).
+  - MERGED 2027-01-01:
+    #305  Privacy page matches the app: names Render, Cloudflare, Stripe,
+          Postmark, Twilio, Sentry and Google Fonts; lists all three
+          cookies; no longer says customers upload documents. Terms and
+          Privacy have separate dates (LegalController::TERMS_UPDATED_ON,
+          PRIVACY_UPDATED_ON). Update the date with the wording.
+    #306  Terms section 4 no longer says customers upload documents. The
+          privacy page says "no advertising cookies" only while
+          GOOGLE_ADS_CONVERSION_ID is unset; if set, it says Google Ads
+          is used. Before turning Ads on, review that wording and update
+          PRIVACY_UPDATED_ON.
+  - The nightly backups from #303 are now switched on and working (rev 50
+    below says they were off). The production restore drill is not done.
+  - Still open: the privacy page doesn't mention website forms, alert
+    phone numbers or IP addresses under "Information we collect".
+  - Local browser tests: if they fail with "no chrome binary", the system
+    chromedriver is the snap one. Set SE_CHROMEDRIVER to the driver under
+    ~/.cache/selenium/chromedriver/.
+
+REV 50 (2026-12-31).
   - main @ f00acc74 (#303), CI and Smoke green. Open PRs: none.
   - MERGED 2026-12-30:
     #297  Terms and Privacy show when their wording last changed; rev 49.
